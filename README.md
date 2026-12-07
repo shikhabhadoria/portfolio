@@ -1,6 +1,6 @@
-# Shikha Bhadoria — Interactive 3D Engineering Portfolio
+# Shikha Bhadoria — Interactive 3D & VR Engineering Portfolio
 
-Live at **[portfolio.sukuu.live](https://portfolio.sukuu.live)**
+Live at **[shikhabhadoria.online](https://shikhabhadoria.online)**
 
 An interactive 3D architecture portfolio for **Shikha Bhadoria** — Software Engineer focused on backend systems, applied AI pipelines, transactional PostgreSQL & MongoDB schemas, automated ETL workflows, and upstream open-source contributions (50+ merged PRs across Apache NuttX, Apache Beam, Python `vacanza/holidays`, and SageMath).
 

@@ -89,7 +89,7 @@ export function InteractiveBrowserSection({ onOpenResume }: { onOpenResume: () =
                 <div className="browser-url">
                   <span>🔒</span>
                   <span>
-                    <b>shikha.sukuu.live</b>/{activeTab.path}
+                    <b>shikhabhadoria.online</b>/{activeTab.path}
                   </span>
                 </div>
                 <div className="browser-avatar">
