@@ -15,12 +15,10 @@ function subscribeMq(cb: () => void) {
 
 function WorkCard({
   project,
-  index,
   layout = 'rail',
   onSelect,
 }: {
   project: VrWorkItem
-  index: number
   layout?: 'rail' | 'stacked'
   onSelect: (p: VrWorkItem) => void
 }) {
@@ -55,16 +53,20 @@ function WorkCard({
         </div>
       </div>
 
-      <div className="work-card-media" data-paint="media" data-paint-box="solid">
+      <div
+        className="work-card-media"
+        data-paint="media"
+        data-paint-box="solid"
+        data-project-id={project.id}
+      >
         <img
           src={project.image}
           alt={`${project.title} preview`}
-          loading={index === 0 ? 'eager' : 'lazy'}
-          decoding="async"
+          width={1200}
+          height={640}
+          loading="eager"
+          decoding="sync"
         />
-        {project.video && (
-          <video src={project.video} muted loop playsInline autoPlay preload="metadata" aria-hidden="true" />
-        )}
       </div>
     </article>
   )
@@ -130,8 +132,8 @@ export function VrCurvedWorkGallery({ onSelectProject }: { onSelectProject: (p: 
       <div className="work-departure">
         <section id="work" className="dark-register work-stacked">
           <h2 className="section-label work-stacked-label">01 / Featured work</h2>
-          {VR_FEATURED_WORK.map((p, i) => (
-            <WorkCard key={p.id} project={p} index={i} layout="stacked" onSelect={onSelectProject} />
+          {VR_FEATURED_WORK.map((p) => (
+            <WorkCard key={p.id} project={p} layout="stacked" onSelect={onSelectProject} />
           ))}
           <MoreWorkPanel layout="stacked" />
         </section>
@@ -146,8 +148,8 @@ export function VrCurvedWorkGallery({ onSelectProject }: { onSelectProject: (p: 
           <h2 className="section-label work-stage-label">01 / Featured work</h2>
           <WebGLBendStage railRef={railElRef} onRailChange={setRailNode} className="h-full w-full">
             <div className="work-rail">
-              {VR_FEATURED_WORK.map((p, i) => (
-                <WorkCard key={p.id} project={p} index={i} onSelect={onSelectProject} />
+              {VR_FEATURED_WORK.map((p) => (
+                <WorkCard key={p.id} project={p} onSelect={onSelectProject} />
               ))}
               <MoreWorkPanel />
             </div>

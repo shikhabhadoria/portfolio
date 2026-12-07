@@ -1,70 +1,62 @@
 import { useState } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { ArrowUpRight, Download, FileText, GitPullRequest, Layers, Terminal } from 'lucide-react'
 import { shikhaProfile } from '@/data/profileData'
 
-const POLAROIDS = [
-  { src: '/shikha-avatar.jpg', alt: 'Shikha Bhadoria', caption: 'architecting reliable backends.', tilt: -7 },
-  { src: '/covers/polaroid-oss.svg', alt: '50+ Merged PRs', caption: '50+ merged PRs: Apache & Python.', tilt: 3 },
-  { src: '/covers/polaroid-arch.svg', alt: 'SQL B-Tree Rollup', caption: '40m → <10m SQL ledger rollups.', tilt: -4 },
-]
-
 const ORGS = [
-  { name: 'Alan Core Systems', badge: 'A', current: true },
-  { name: 'Delasso Clothing', badge: 'D', current: false },
-  { name: 'Apache Software Foundation', badge: 'ASF', current: false },
-  { name: 'Python Software Foundation', badge: 'PSF', current: false },
+  { name: 'Alan Core Systems', badge: 'A', role: 'SWE Intern (Jul–Sep 2026)', current: true },
+  { name: 'Delasso Clothing', badge: 'D', role: 'SDE Intern (Jan–Mar 2026)', current: false },
+  { name: 'Apache Software Foundation', badge: 'ASF', role: 'NuttX & Beam Contributor', current: false },
+  { name: 'Python Software Foundation', badge: 'PSF', role: 'Holidays & SageMath', current: false },
 ]
 
-function HoverWord({ label, title, sub, color, tilt }: { label: string; title: string; sub: string; color: string; tilt: number }) {
-  const [open, setOpen] = useState(false)
-  return (
-    <span
-      className="hero-hoverword"
-      tabIndex={0}
-      onPointerEnter={() => setOpen(true)}
-      onPointerLeave={() => setOpen(false)}
-      onFocus={() => setOpen(true)}
-      onBlur={() => setOpen(false)}
-    >
-      {label}
-      <AnimatePresence>
-        {open && (
-          <motion.span
-            className="hero-hoverword-pop"
-            style={{ width: 176, marginLeft: -88 }}
-            initial={{ opacity: 0, y: 14, scale: 0.4, rotate: tilt * 3 }}
-            animate={{ opacity: 1, y: 0, scale: 1, rotate: tilt }}
-            exit={{ opacity: 0, y: 10, scale: 0.6, rotate: tilt * 2 }}
-            transition={{ type: 'spring', stiffness: 380, damping: 20 }}
-            aria-hidden="true"
-          >
-            <svg viewBox="0 0 176 96" fill="none">
-              <rect x="2" y="2" width="172" height="92" rx="10" fill="#fff" stroke="#d3d3c8" strokeWidth="1.5" />
-              <circle cx="14" cy="14" r="3" fill="#ff5f57" />
-              <circle cx="24" cy="14" r="3" fill="#febc2e" />
-              <circle cx="34" cy="14" r="3" fill="#28c840" />
-              <rect x="14" y="28" width="148" height="26" rx="5" fill="#f3f2ee" />
-              <circle cx="26" cy="41" r="4" fill={color} />
-              <text x="36" y="45" fill="#242620" fontSize="11" fontWeight="600" fontFamily="DM Sans, sans-serif">{title}</text>
-              <text x="16" y="74" fill="#6f7168" fontSize="10" fontFamily="monospace">{sub}</text>
-            </svg>
-          </motion.span>
-        )}
-      </AnimatePresence>
-    </span>
-  )
-}
+const LAYERS = [
+  {
+    code: '01 / APPLIED AI & ETL INGESTION',
+    tech: 'Gemini · Zod · Python',
+    tint: '#e25531',
+    desc: 'Multimodal PDF/image invoice & catalog extraction with strict 10 MB MIME caps, Zod schema gates, and idempotency keys.',
+  },
+  {
+    code: '02 / TRANSACTIONAL SQL & REST CORE',
+    tech: 'PostgreSQL · Prisma · Node.js',
+    tint: '#68c786',
+    desc: 'Double-entry GST ledgers across 30+ retail shops; composite B-tree indexes & GROUP BY ROLLUP cut daily close from 40m to <10m.',
+  },
+  {
+    code: '03 / KERNEL & DISTRIBUTED OPEN SOURCE',
+    tech: 'C · Apache NuttX · Beam · Sage',
+    tint: '#7aa2f7',
+    desc: '50+ merged PRs: lockless ipfilter fast paths & POSIX libc bounds in C, Beam YAML timestamp transforms, and 25+ country calendars.',
+  },
+]
 
+const PR_STREAM = [
+  { repo: 'apache/nuttx#22961', title: 'libc/misc: Scan from next zero bit in bitmap_find_free_region', lang: 'C' },
+  { repo: 'apache/nuttx#22938', title: "libc/unistd: Fix optind, '-' arguments & bounds in getopt_long", lang: 'C' },
+  { repo: 'apache/beam#41392', title: '[Python/YAML] Support ISO-8601 & datetime in AssignTimestamps', lang: 'Python' },
+  { repo: 'sagemath/sage#43225', title: 'Keep lightest parallel edge in multigraph minimum spanning trees', lang: 'Python' },
+  { repo: 'vacanza/holidays#4425', title: 'Nasdaq Stockholm, JPX & ICE Futures Europe market calendars (41+ PRs)', lang: 'Python' },
+]
 
 export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
-  const [activePolaroid, setActivePolaroid] = useState<number | null>(null)
+  const [consoleTab, setConsoleTab] = useState<'topology' | 'prs'>('topology')
 
   return (
     <header className="hero paper-grain" id="overview">
       <nav className="hero-nav" aria-label="Primary">
+        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
+          <img
+            src="/shikha-avatar.jpg"
+            alt={shikhaProfile.name}
+            style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--color-line)' }}
+          />
+          <span style={{ fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap' }}>shikha bhadoria.</span>
+        </div>
+
         <ul className="hero-nav-links">
           <li><a href="#work">work</a></li>
-          <li><a href="#experience">about me</a></li>
+          <li><a href="#experience">experience</a></li>
+          <li><a href="#contact">contact</a></li>
           <li>
             <a
               href={shikhaProfile.cvPdfUrl}
@@ -81,106 +73,132 @@ export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
             </a>
           </li>
         </ul>
-        <a href={`mailto:${shikhaProfile.email}`} className="hero-say-hey">
-          <span>say hey</span>
+
+        <a href={`mailto:${shikhaProfile.email}`} className="hero-say-hey" style={{ whiteSpace: 'nowrap' }}>
+          <span>get in touch</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
             <path d="M7 17L17 7M8 7h9v9" />
           </svg>
         </a>
       </nav>
 
-      <div className="hero-eyebrow">
-        <p className="section-label">Backend systems & applied AI engineer</p>
-      </div>
 
-      <div className="hero-stage">
-        <div className="hero-intro-row">
-          <div className="hero-intro-wrap">
-            <p className="hero-intro">hey, I’m</p>
-            <svg viewBox="0 0 220 18" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" className="hero-squiggle">
-              <path d="M3 11c18-9 30 8 48 2s28-11 46-3 30 9 47 1 32-8 52 1 18 4 21 3" />
-            </svg>
+      <div className="tech-hero-grid">
+        <div>
+          <div className="tech-badge-pill">
+            <span className="tech-badge-dot" />
+            <span>Software Engineer · Backend Systems & Applied AI</span>
+          </div>
+
+          <h1 className="tech-hero-title">
+            Shikha Bhadoria
+            <span className="tech-hero-subtitle">
+              Transactional backends, structured AI pipelines & open source.
+            </span>
+          </h1>
+
+          <p className="tech-hero-summary">{shikhaProfile.summary}</p>
+
+          <div className="tech-hero-actions">
+            <button type="button" onClick={onOpenResume} className="tech-btn-primary">
+              <FileText size={15} />
+              <span>Resume</span>
+            </button>
+            <a href={shikhaProfile.cvPdfUrl} download="Shikha-Bhadoria-CV.pdf" className="tech-btn-secondary">
+              <Download size={15} />
+              <span>Download PDF</span>
+            </a>
+            <a href={shikhaProfile.githubUrl} target="_blank" rel="noopener noreferrer" className="tech-btn-secondary">
+              <span>GitHub</span>
+              <ArrowUpRight size={14} />
+            </a>
+            <a href={shikhaProfile.linkedinUrl} target="_blank" rel="noopener noreferrer" className="tech-btn-secondary">
+              <span>LinkedIn</span>
+              <ArrowUpRight size={14} />
+            </a>
           </div>
         </div>
 
-        <h1 className="hero-name">
-          <span className="hero-name-word">
-            shikha
-            <span className="hero-wordmark-baseline" aria-hidden="true" />
-          </span>
-          <span className="hero-dot" aria-hidden="true">
-            <svg viewBox="0 0 40 40" fill="none" stroke="var(--color-paper)" strokeWidth="2.6" strokeLinecap="round" className="hero-dot-face">
-              <circle cx="14" cy="16" r="1.6" fill="var(--color-paper)" stroke="none" />
-              <circle cx="26" cy="16" r="1.6" fill="var(--color-paper)" stroke="none" />
-              <path d="M12 24c2.6 4 13.4 4 16 0" />
-            </svg>
-          </span>
-        </h1>
-
-        <div className="hero-pinboard">
-          {POLAROIDS.map((p, i) => {
-            const isActive = activePolaroid === i
-            return (
-              <motion.figure
-                key={p.caption}
-                className={`hero-polaroid hero-polaroid--${i + 1}`}
-                initial={false}
-                animate={{
-                  rotate: isActive ? 0 : p.tilt,
-                  scale: isActive ? 1.14 : 1,
-                  y: isActive ? -22 : 0,
-                  zIndex: isActive ? 10 : i + 1,
-                }}
-                whileHover={isActive ? undefined : { rotate: p.tilt * 0.35, y: -8, zIndex: 9 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20 }}
-                onClick={() => setActivePolaroid(isActive ? null : i)}
-                role="button"
-                tabIndex={0}
+        <div className="arch-console">
+          <div className="arch-console-bar">
+            <div style={{ display: 'flex', alignItems: 'center', gap: 7 }}>
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#ff5f57' }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#febc2e' }} />
+              <span style={{ width: 10, height: 10, borderRadius: '50%', background: '#28c840' }} />
+              <span style={{ marginLeft: 8, fontFamily: 'var(--font-mono)', fontSize: 11.5, color: '#a8a69e' }}>
+                shikha@systems-arch:~
+              </span>
+            </div>
+            <div style={{ display: 'flex', gap: 6 }}>
+              <button
+                type="button"
+                onClick={() => setConsoleTab('topology')}
+                className={`arch-console-tab${consoleTab === 'topology' ? ' is-on' : ''}`}
               >
-                <div className="hero-polaroid-window">
-                  <img src={p.src} alt={p.alt} draggable={false} />
-                </div>
-                <figcaption className="hero-polaroid-caption">{p.caption}</figcaption>
-              </motion.figure>
-            )
-          })}
-          <p className="hero-hand" aria-hidden="true">
-            <svg viewBox="0 0 60 90" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" className="hero-arrow">
-              <path d="M8 86c22-8 34-26 30-46-2-10-8-20-8-32" />
-              <path d="M20 18l10-12 10 12" />
-            </svg>
-            <span>click to inspect</span>
-          </p>
-        </div>
-      </div>
+                <Layers size={11} style={{ display: 'inline', marginRight: 4 }} />
+                Architecture
+              </button>
+              <button
+                type="button"
+                onClick={() => setConsoleTab('prs')}
+                className={`arch-console-tab${consoleTab === 'prs' ? ' is-on' : ''}`}
+              >
+                <GitPullRequest size={11} style={{ display: 'inline', marginRight: 4 }} />
+                50+ PRs
+              </button>
+            </div>
+          </div>
 
-      <div className="hero-foot">
-        <p className="hero-statement">
-          I architect backend systems.
-          <br />I also make AI pipelines <em className="font-serif italic text-[var(--color-accent-ink)]">reliable</em>.
-        </p>
-        <div className="hero-blurb">
-          <p>
-            <HoverWord label="Transactional APIs" title="PostgreSQL & Prisma" sub="40m → <10m B-Tree Rollup" color="#e25531" tilt={-4} />,{' '}
-            <HoverWord label="structured AI pipelines" title="Gemini + Zod Gate" sub="10MB MIME + ACID Upsert" color="#4f9d69" tilt={3} /> & upstream{' '}
-            <HoverWord label="open source" title="50+ Merged PRs" sub="Apache NuttX · Beam · Python" color="#2f5bd3" tilt={-3} />.
-          </p>
+          <div style={{ padding: 18 }}>
+            {consoleTab === 'topology' ? (
+              <div style={{ display: 'grid', gap: 10 }}>
+                {LAYERS.map((l) => (
+                  <div key={l.code} className="arch-layer-card">
+                    <div style={{ display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 11, color: l.tint }}>
+                      <span>{l.code}</span>
+                      <span>{l.tech}</span>
+                    </div>
+                    <p style={{ marginTop: 5, fontSize: 12.5, color: '#dedcd5', lineHeight: 1.5 }}>{l.desc}</p>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div style={{ display: 'grid', gap: 8 }}>
+                {PR_STREAM.map((pr) => (
+                  <div key={pr.repo} className="arch-pr-row">
+                    <div style={{ minWidth: 0 }}>
+                      <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: '#e25531' }}>{pr.repo}</div>
+                      <div style={{ fontSize: 12.5, color: '#e8e6df', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                        {pr.title}
+                      </div>
+                    </div>
+                    <span style={{ flexShrink: 0, padding: '2px 8px', borderRadius: 5, background: '#2e2d28', fontFamily: 'var(--font-mono)', fontSize: 10.5, color: '#68c786' }}>
+                      {pr.lang}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            )}
+
+            <div style={{ marginTop: 14, paddingTop: 10, borderTop: '1px solid #2e2d28', display: 'flex', justifyContent: 'space-between', fontFamily: 'var(--font-mono)', fontSize: 11, color: '#9c9a92' }}>
+              <span>
+                <Terminal size={12} style={{ display: 'inline', marginRight: 5, color: '#e25531' }} />
+                Scroll down to enter 3D VR Systems Lab
+              </span>
+              <a href="#work" style={{ color: '#e25531', textDecoration: 'underline' }}>Enter VR ↓</a>
+            </div>
+          </div>
         </div>
       </div>
 
       <div className="hero-context">
-        <p className="section-label">Experiences & Ecosystems</p>
+        <p className="section-label">Experiences & Open-Source Foundations</p>
         <ul className="hero-orgs" aria-label="Places I’ve built">
           {ORGS.map((o) => (
             <li key={o.name} className={`hero-org${o.current ? ' hero-org--current' : ''}`}>
               <span className="hero-org-mark hero-org-mark--mono" aria-hidden="true">{o.badge}</span>
               <span className="hero-org-name">{o.name}</span>
-              {o.current && (
-                <span className="hero-org-now">
-                  <span className="hero-org-now-dot" aria-hidden="true" />
-                  recent internship
-                </span>
-              )}
+              <span style={{ fontSize: 12, color: 'var(--color-ink-dim)' }}>· {o.role}</span>
             </li>
           ))}
         </ul>

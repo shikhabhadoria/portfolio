@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { BlueprintPreloader } from '@/components/samay/BlueprintPreloader'
 import { PaperHero } from '@/components/samay/PaperHero'
-import { WorkIntroStage } from '@/components/samay/WorkIntroStage'
 import { VrHeadsetDive } from '@/components/samay/VrHeadsetDive'
 import { VrCurvedWorkGallery } from '@/components/samay/VrCurvedWorkGallery'
 import { InteractiveBrowserSection } from '@/components/samay/InteractiveBrowserSection'
@@ -22,7 +21,6 @@ export default function App() {
 
       <main>
         <PaperHero onOpenResume={() => setResumeOpen(true)} />
-        <WorkIntroStage />
         <VrHeadsetDive />
         <VrCurvedWorkGallery onSelectProject={setSelectedProject} />
         <InteractiveBrowserSection onOpenResume={() => setResumeOpen(true)} />
@@ -37,5 +35,6 @@ export default function App() {
     </>
   )
 }
+
 
 
