@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { useScroll } from 'framer-motion'
 import { WebGLBendStage } from './WebGLBendStage'
 import { VR_FEATURED_WORK, type VrWorkItem } from '@/data/vrWorkData'
 import { additionalProjects } from '@/data/projectsData'
+import { useStageScroll } from '@/hooks/useStageScroll'
 
 const RAIL_MQ =
   '(min-width: 1024px) and (min-height: 601px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)'
@@ -98,10 +98,7 @@ export function VrCurvedWorkGallery({ onSelectProject }: { onSelectProject: (p: 
   const travelRef = useRef(0)
   const [railNode, setRailNode] = useState<HTMLDivElement | null>(null)
 
-  const { scrollYProgress } = useScroll({
-    target: scrollWrapRef,
-    offset: ['start start', 'end end'],
-  })
+  const { scrollYProgress } = useStageScroll(scrollWrapRef)
 
   useEffect(() => {
     return scrollYProgress.on('change', (v) => {

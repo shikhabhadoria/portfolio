@@ -1,5 +1,6 @@
 import { Suspense, lazy, useEffect, useRef, useState } from 'react'
-import { motion, useScroll, useTransform } from 'framer-motion'
+import { motion, type MotionValue, useTransform } from 'framer-motion'
+import { useStageScroll } from '@/hooks/useStageScroll'
 
 const MiniHeadset3D = lazy(() => import('./MiniHeadset3D'))
 
@@ -33,7 +34,7 @@ function KineticWord({
   end,
 }: {
   word: { text: string; className?: string }
-  progress: ReturnType<typeof useScroll>['scrollYProgress']
+  progress: MotionValue<number>
   start: number
   end: number
 }) {
@@ -62,8 +63,8 @@ function BeatBlock({
 }: {
   beat: (typeof BEATS)[number]
   idx: number
-  scrollYProgress: ReturnType<typeof useScroll>['scrollYProgress']
-  underlineLen: ReturnType<typeof useTransform<number, number>>
+  scrollYProgress: MotionValue<number>
+  underlineLen: MotionValue<number>
   showGlyph: boolean
 }) {
   const isLast = idx === BEATS.length - 1
@@ -147,10 +148,7 @@ function BeatBlock({
 
 export function WorkIntroStage() {
   const sectionRef = useRef<HTMLElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start start', 'end end'],
-  })
+  const { scrollYProgress } = useStageScroll(sectionRef)
 
   const stageOpacity = useTransform(scrollYProgress, [0, 0.88, 0.98], [1, 1, 0])
   const hintOpacity = useTransform(scrollYProgress, [0, 0.08, 0.18], [1, 1, 0])

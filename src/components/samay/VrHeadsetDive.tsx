@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
 import { useGLTF } from '@react-three/drei'
-import { motion, type MotionValue, useScroll, useTransform } from 'framer-motion'
+import { motion, type MotionValue, useTransform } from 'framer-motion'
 import type * as THREE from 'three'
+import { useStageScroll } from '@/hooks/useStageScroll'
 
 const MODEL_URL = '/models/lowpoly_vr_glasses/scene.gltf'
 useGLTF.preload(MODEL_URL)
@@ -52,10 +53,7 @@ function ScrollDrivenHeadset({ progress }: { progress: MotionValue<number> }) {
 
 export function VrHeadsetDive() {
   const wrapperRef = useRef<HTMLDivElement>(null)
-  const { scrollYProgress } = useScroll({
-    target: wrapperRef,
-    offset: ['start start', 'end end'],
-  })
+  const { scrollYProgress } = useStageScroll(wrapperRef)
 
   const [webglOk] = useState(() => {
     try {
