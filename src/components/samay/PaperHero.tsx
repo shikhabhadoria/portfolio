@@ -38,11 +38,11 @@ function BrandMark({ kind }: { kind: 'alancore' | 'delasso' | 'apache' | 'python
   )
 }
 
-const ORGS: { name: string; kind: 'alancore' | 'delasso' | 'apache' | 'python'; badge?: string }[] = [
+const ORGS: { name: string; kind: 'alancore' | 'delasso' | 'apache' | 'python' }[] = [
   { name: 'Alan Core', kind: 'alancore' },
   { name: 'Delasso', kind: 'delasso' },
   { name: 'Apache NuttX & Beam', kind: 'apache' },
-  { name: 'Python & SageMath', kind: 'python', badge: '50+ merged PRs' },
+  { name: 'Python & SageMath', kind: 'python' },
 ]
 
 const LAYERS = [
@@ -231,17 +231,11 @@ export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
         <p className="section-label">Experience & Open Source</p>
         <ul className="hero-orgs" aria-label="Places I’ve built">
           {ORGS.map((o) => (
-            <li key={o.name} className={`hero-org${o.badge ? ' hero-org--current' : ''}`}>
+            <li key={o.name} className="hero-org">
               <BrandMark kind={o.kind} />
               <span className="hero-org-name" style={{ fontSize: 'clamp(20px, 1.75vw, 27px)' }}>
                 {o.name}
               </span>
-              {o.badge && (
-                <span className="hero-org-now">
-                  <span className="hero-org-now-dot" aria-hidden="true" />
-                  {o.badge}
-                </span>
-              )}
             </li>
           ))}
         </ul>
