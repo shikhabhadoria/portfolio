@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowUpRight, Download, FileText, Mail, MapPin } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, MapPin } from 'lucide-react'
 import { shikhaProfile } from '@/data/profileData'
 import {
   REACTOR_NODES,
@@ -71,11 +71,6 @@ export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => voi
                 <span>LinkedIn</span>
                 <ArrowUpRight className="h-3.5 w-3.5 text-ink-400" />
               </a>
-
-              <a href={`mailto:${shikhaProfile.email}`} className="btn-subtle">
-                <Mail className="h-3.5 w-3.5 text-ink-400" />
-                <span>Email</span>
-              </a>
             </div>
           </div>
 
@@ -86,19 +81,8 @@ export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => voi
             onSelectNode={setFocusedNode}
           />
         </div>
-
-        <div className="surface-card mt-14 grid grid-cols-2 divide-y divide-paper-200 overflow-hidden sm:grid-cols-4 sm:divide-x sm:divide-y-0">
-          {shikhaProfile.heroMetrics.map((m) => (
-            <div key={m.label} className="p-5 sm:p-6">
-              <div className="font-serif text-2xl font-medium text-ink-950 sm:text-3xl">
-                {m.value}
-              </div>
-              <div className="mt-1 text-xs font-medium text-ink-950">{m.label}</div>
-              <div className="mt-0.5 text-xs leading-snug text-ink-500">{m.sub}</div>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   )
 }
+

@@ -6,16 +6,11 @@ export function ProjectsSection() {
   return (
     <section id="projects" className="scroll-mt-20 border-t border-paper-200 py-16 sm:py-24">
       <div className="page-wrap">
-        <div className="mb-12 flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
-          <div>
-            <div className="section-kicker">Selected Work</div>
-            <h2 className="mt-1 text-2xl font-semibold text-ink-950 sm:text-3xl">
-              Systems designed & deployed
-            </h2>
-          </div>
-          <p className="max-w-md text-sm text-ink-500">
-            End-to-end backend architectures built with Node.js, TypeScript, Python, PostgreSQL, MongoDB, and Docker.
-          </p>
+        <div className="mb-12">
+          <div className="section-kicker">Selected Work</div>
+          <h2 className="mt-1 text-2xl font-semibold text-ink-950 sm:text-3xl">
+            Systems designed & deployed
+          </h2>
         </div>
 
         <div className="grid gap-8 lg:grid-cols-2">

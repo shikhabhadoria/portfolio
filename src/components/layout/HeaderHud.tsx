@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { id: 'opensource', label: 'Open Source' },
   { id: 'simulator', label: 'Notes' },
   { id: 'skills', label: 'Stack' },
+  { id: 'education', label: 'Education' },
   { id: 'contact', label: 'Contact' },
 ]
 

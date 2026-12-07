@@ -72,14 +72,6 @@ export function OpenSourceSection() {
                   ))}
                 </ul>
               </div>
-
-              <div className="mt-6 flex flex-wrap gap-1.5 border-t border-paper-200 pt-4">
-                {f.tags.map((t) => (
-                  <span key={t} className="pill-tag">
-                    {t}
-                  </span>
-                ))}
-              </div>
             </div>
           ))}
         </div>
