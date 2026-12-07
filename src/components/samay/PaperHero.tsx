@@ -86,7 +86,7 @@ export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
             alt={shikhaProfile.name}
             style={{ width: 28, height: 28, borderRadius: '50%', objectFit: 'cover', border: '1px solid var(--color-line)' }}
           />
-          <span style={{ fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap' }}>shikha bhadoria.</span>
+          <span style={{ fontWeight: 600, fontSize: 14, whiteSpace: 'nowrap' }}>Shikha Bhadoria</span>
         </div>
 
         <ul className="hero-nav-links">
