@@ -83,7 +83,7 @@ export function HeaderHud({ onOpenDossier, onOpenCommand }: HeaderHudProps) {
 
           <button type="button" onClick={onOpenDossier} className="btn-ink px-3.5 py-1.5 text-xs">
             <FileText className="h-3.5 w-3.5" />
-            <span>Résumé</span>
+            <span>Resume</span>
           </button>
 
           <button

@@ -1,6 +1,5 @@
 import { ArrowUpRight } from 'lucide-react'
 import { openSourceFoundations } from '@/data/openSourceData'
-import { OpenSourceRegistryCard } from './OpenSourceRegistryCard'
 
 export function OpenSourceSection() {
   return (
@@ -84,8 +83,6 @@ export function OpenSourceSection() {
             </div>
           ))}
         </div>
-
-        <OpenSourceRegistryCard />
       </div>
     </section>
   )

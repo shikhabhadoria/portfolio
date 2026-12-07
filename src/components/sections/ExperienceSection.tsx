@@ -3,7 +3,7 @@ import { ArrowUpRight, ChevronDown } from 'lucide-react'
 import { experienceData } from '@/data/experienceData'
 
 export function ExperienceSection() {
-  const [openFlow, setOpenFlow] = useState<Record<string, boolean>>({ 'alan-core': true })
+  const [openFlow, setOpenFlow] = useState<Record<string, boolean>>({})
 
   return (
     <section id="experience" className="scroll-mt-20 border-t border-paper-200 py-16 sm:py-24">

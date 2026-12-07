@@ -4,13 +4,10 @@ import { shikhaProfile } from '@/data/profileData'
 import {
   REACTOR_NODES,
   type ReactorNodeInfo,
-  type ReactorStage,
 } from '@/data/reactorNodesData'
 import { ReactorViewportCard } from './ReactorViewportCard'
 
 export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => void }) {
-  const [stage, setStage] = useState<ReactorStage>('all')
-  const [burstTick, setBurstTick] = useState(0)
   const [focusedNode, setFocusedNode] = useState<ReactorNodeInfo | null>(REACTOR_NODES[0])
 
   return (
@@ -43,7 +40,7 @@ export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => voi
             <div className="mt-8 flex flex-wrap items-center gap-2.5">
               <button type="button" onClick={onOpenDossier} className="btn-ink">
                 <FileText className="h-4 w-4" />
-                <span>Read Résumé</span>
+                <span>Resume</span>
               </button>
 
               <a
@@ -83,10 +80,8 @@ export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => voi
           </div>
 
           <ReactorViewportCard
-            stage={stage}
-            onStageChange={setStage}
-            burstTick={burstTick}
-            onTriggerBurst={() => setBurstTick((t) => t + 1)}
+            stage="all"
+            burstTick={0}
             focusedNode={focusedNode}
             onSelectNode={setFocusedNode}
           />

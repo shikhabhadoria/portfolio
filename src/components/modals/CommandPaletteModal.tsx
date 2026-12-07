@@ -30,8 +30,8 @@ export function CommandPaletteModal({
   const commands = [
     {
       id: 'cmd-dossier',
-      label: 'Read Résumé (PDF & Overview)',
-      category: 'Résumé',
+      label: 'View Resume (PDF & Overview)',
+      category: 'Resume',
       action: () => {
         onClose()
         onOpenDossier()
@@ -39,25 +39,25 @@ export function CommandPaletteModal({
     },
     {
       id: 'cmd-exp',
-      label: 'Experience — Alan Core Systems & Delasso Clothing',
+      label: 'Experience · Alan Core Systems & Delasso Clothing',
       category: 'Section',
       action: () => jump('#experience'),
     },
     {
       id: 'cmd-proj',
-      label: 'Selected Work — ServiceDock & Loopin',
+      label: 'Selected Work · ServiceDock & Loopin',
       category: 'Section',
       action: () => jump('#projects'),
     },
     {
       id: 'cmd-oss',
-      label: 'Open Source — 50+ Merged PRs (Apache & Python)',
+      label: 'Open Source · 50+ Merged PRs (Apache & Python)',
       category: 'Section',
       action: () => jump('#opensource'),
     },
     {
       id: 'cmd-notes',
-      label: 'Engineering Notes — SQL Rollups, Zod & NuttX C',
+      label: 'Engineering Notes · SQL Rollups, Zod & NuttX C',
       category: 'Section',
       action: () => jump('#simulator'),
     },

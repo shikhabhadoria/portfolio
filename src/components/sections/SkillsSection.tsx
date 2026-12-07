@@ -69,7 +69,7 @@ export function SkillsSection() {
           <div className="surface-card mt-5 flex flex-wrap items-center justify-between gap-3 bg-paper-50/70 px-5 py-3.5 text-xs">
             <div>
               <span className="font-semibold text-ink-950">{selectedSkill.name}</span>
-              <span className="mx-2 text-ink-400">—</span>
+              <span className="mx-2 text-ink-400">·</span>
               <span className="text-ink-700">{selectedSkill.context}</span>
             </div>
             <div className="flex flex-wrap gap-1.5">

@@ -129,7 +129,7 @@ export function EducationAndContactSection({ onOpenDossier }: { onOpenDossier: (
           <div className="mt-6 flex flex-wrap gap-2.5">
             <button type="button" onClick={onOpenDossier} className="btn-ink flex-1">
               <FileText className="h-4 w-4" />
-              <span>Preview Résumé</span>
+              <span>Preview Resume</span>
             </button>
             <a
               href={shikhaProfile.cvPdfUrl}

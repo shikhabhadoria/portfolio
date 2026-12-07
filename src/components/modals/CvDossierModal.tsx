@@ -29,12 +29,12 @@ export function CvDossierModal({ open, onClose }: { open: boolean; onClose: () =
           <motion.div
             role="dialog"
             aria-modal="true"
-            aria-label="Shikha Bhadoria Résumé"
+            aria-label="Shikha Bhadoria Resume"
             className="surface-card relative z-10 flex max-h-[90vh] w-full max-w-4xl flex-col overflow-hidden bg-white shadow-2xl"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-200 bg-paper-50 px-6 py-4">
               <h3 className="text-base font-semibold text-ink-950">
-                {shikhaProfile.name} — Résumé
+                {shikhaProfile.name} · Resume
               </h3>
               <div className="flex items-center gap-2">
                 <button
