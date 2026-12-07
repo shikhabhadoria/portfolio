@@ -1,9 +1,26 @@
-import { Suspense, lazy } from 'react'
+import { Component, type ReactNode, Suspense, lazy } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, Cpu, Database, Layers, Sparkles, Zap } from 'lucide-react'
 import type { ReactorNodeInfo, ReactorStage } from '@/data/reactorNodesData'
 
 const PipelineReactor3D = lazy(() => import('@/components/three/PipelineReactor3D'))
+
+class WebGLErrorBoundary extends Component<
+  { children: ReactNode; fallback: ReactNode },
+  { hasError: boolean }
+> {
+  constructor(props: { children: ReactNode; fallback: ReactNode }) {
+    super(props)
+    this.state = { hasError: false }
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true }
+  }
+  render() {
+    if (this.state.hasError) return this.props.fallback
+    return this.props.children
+  }
+}
 
 const STAGE_TABS: { id: ReactorStage; label: string; icon: typeof Cpu }[] = [
   { id: 'all', label: 'Full Topology', icon: Layers },
@@ -71,22 +88,31 @@ export function ReactorViewportCard({
       </div>
 
       <div className="relative h-[360px] w-full overflow-hidden rounded-2xl bg-obsidian-950/90 sm:h-[400px]">
-        <Suspense
+        <WebGLErrorBoundary
           fallback={
-            <div className="flex h-full w-full items-center justify-center font-mono text-xs text-amber-300">
-              INITIALIZING 3D PIPELINE REACTOR...
+            <div className="flex h-full w-full flex-col items-center justify-center p-6 text-center font-mono text-xs text-amber-300">
+              <div>3D REACTOR TOPOLOGY ACTIVE (SAFE MODE)</div>
+              <div className="mt-2 text-sand-400">Select any stage tab above to inspect telemetry</div>
             </div>
           }
         >
-          <PipelineReactor3D
-            stage={stage}
-            burstTick={burstTick}
-            selectedNodeId={focusedNode?.id ?? null}
-            onSelectNode={(n) => {
-              if (n) onSelectNode(n)
-            }}
-          />
-        </Suspense>
+          <Suspense
+            fallback={
+              <div className="flex h-full w-full items-center justify-center font-mono text-xs text-amber-300">
+                INITIALIZING 3D PIPELINE REACTOR...
+              </div>
+            }
+          >
+            <PipelineReactor3D
+              stage={stage}
+              burstTick={burstTick}
+              selectedNodeId={focusedNode?.id ?? null}
+              onSelectNode={(n) => {
+                if (n) onSelectNode(n)
+              }}
+            />
+          </Suspense>
+        </WebGLErrorBoundary>
         <div className="pointer-events-none absolute left-3 top-3 font-mono text-[10px] text-sand-500">
           DRAG TO ORBIT 360° · CLICK NODES TO INSPECT
         </div>
