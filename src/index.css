@@ -1,122 +1,28 @@
-@import 'tailwindcss';
+@import './samay.css';
 
-/* ------------------------------------------------------------------ *
- *  Subtle Light Editorial Portfolio System — Shikha Bhadoria
- *  Warm Porcelain Paper, Charcoal Ink & Mineral Sage
- * ------------------------------------------------------------------ */
-@theme {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-serif: 'Newsreader', Georgia, serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
-
-  /* Warm porcelain & paper surfaces */
-  --color-paper-50: #faf9f6;
-  --color-paper-100: #f3f1ec;
-  --color-paper-150: #ece9e2;
-  --color-paper-200: #e4e0d8;
-  --color-paper-300: #d1ccc2;
-
-  /* Crisp ink tones */
-  --color-ink-950: #141413;
-  --color-ink-800: #292827;
-  --color-ink-700: #3f3e3c;
-  --color-ink-500: #6b6965;
-  --color-ink-400: #94918b;
-
-  /* Single restrained mineral-sage accent */
-  --color-sage-700: #1f513f;
-  --color-sage-600: #296952;
-  --color-sage-500: #368267;
-  --color-sage-100: #e6f0ec;
-  --color-sage-50: #f2f7f5;
+:root {
+  --stage-vh: 1vh;
 }
-
-@layer base {
-  * {
-    border-color: var(--color-paper-200);
-  }
-
-  html {
-    scroll-behavior: smooth;
-    -webkit-text-size-adjust: 100%;
-  }
-
-  body {
-    margin: 0;
-    background-color: var(--color-paper-50);
-    color: var(--color-ink-700);
-    font-family: var(--font-sans);
-    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-    overflow-x: hidden;
-  }
-
-  ::selection {
-    background: var(--color-sage-100);
-    color: var(--color-ink-950);
-  }
-
-  h1, h2, h3, h4 {
-    color: var(--color-ink-950);
-    letter-spacing: -0.02em;
-  }
-
-  ::-webkit-scrollbar { width: 8px; height: 8px; }
-  ::-webkit-scrollbar-track { background: var(--color-paper-50); }
-  ::-webkit-scrollbar-thumb {
-    background: var(--color-paper-300);
-    border-radius: 999px;
-  }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-400); }
-}
-
-@layer components {
-  .page-wrap {
-    @apply mx-auto w-full max-w-5xl px-6 sm:px-8;
-  }
-
-  .surface-card {
-    background-color: #ffffff;
-    border: 1px solid var(--color-paper-200);
-    border-radius: 1.25rem;
-    box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03), 0 12px 32px -16px rgba(20, 20, 19, 0.05);
-    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
-  }
-
-  .surface-card-hover:hover {
-    border-color: var(--color-paper-300);
-    box-shadow: 0 2px 4px rgba(20, 20, 19, 0.04), 0 20px 40px -20px rgba(20, 20, 19, 0.09);
-  }
-
-  .section-kicker {
-    @apply font-mono text-xs tracking-wide text-ink-400;
-  }
-
-  .btn-ink {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ink-950 px-4 py-2 text-sm font-medium text-paper-50 transition-all duration-150;
-  }
-  .btn-ink:hover {
-    background-color: var(--color-ink-800);
-    transform: translateY(-1px);
-  }
-
-  .btn-subtle {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-paper-200 bg-white px-4 py-2 text-sm font-medium text-ink-800 transition-all duration-150;
-  }
-  .btn-subtle:hover {
-    border-color: var(--color-paper-300);
-    background-color: var(--color-paper-100);
-  }
-
-  .pill-tag {
-    @apply inline-flex items-center rounded-md border border-paper-200 bg-paper-100/70 px-2.5 py-0.5 font-mono text-xs text-ink-700;
+@supports (height: 1svh) {
+  :root {
+    --stage-vh: 1svh;
   }
 }
 
-.paper-grid {
-  background-image: radial-gradient(rgba(20, 20, 19, 0.07) 1px, transparent 1px);
-  background-size: 24px 24px;
-  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 80%);
+/* Custom refinements for Shikha's engineering case study & VR cards */
+.hero-nav-links li a {
+  white-space: nowrap;
 }
+
+.work-card-media-custom {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: #181816;
+}
+
 

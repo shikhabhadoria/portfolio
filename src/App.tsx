@@ -1,72 +1,41 @@
-import { useEffect, useState } from 'react'
-import { ArrowUp } from 'lucide-react'
-import { HeaderHud } from '@/components/layout/HeaderHud'
-import { HeroReactorSection } from '@/components/sections/HeroReactorSection'
-import { PipelineSimulatorSection } from '@/components/sections/PipelineSimulatorSection'
-import { ExperienceSection } from '@/components/sections/ExperienceSection'
-import { OpenSourceSection } from '@/components/sections/OpenSourceSection'
-import { ProjectsSection } from '@/components/sections/ProjectsSection'
-import { SkillsSection } from '@/components/sections/SkillsSection'
-import { EducationAndContactSection } from '@/components/sections/EducationAndContactSection'
+import { useState } from 'react'
+import { BlueprintPreloader } from '@/components/samay/BlueprintPreloader'
+import { PaperHero } from '@/components/samay/PaperHero'
+import { WorkIntroStage } from '@/components/samay/WorkIntroStage'
+import { VrHeadsetDive } from '@/components/samay/VrHeadsetDive'
+import { VrCurvedWorkGallery } from '@/components/samay/VrCurvedWorkGallery'
+import { InteractiveBrowserSection } from '@/components/samay/InteractiveBrowserSection'
+import { OutroAndSummitFooter } from '@/components/samay/OutroAndSummitFooter'
+import { PencilProgress } from '@/components/samay/PencilProgress'
+import { CaseStudyOverlayModal } from '@/components/samay/CaseStudyOverlayModal'
 import { CvDossierModal } from '@/components/modals/CvDossierModal'
-import { CommandPaletteModal } from '@/components/modals/CommandPaletteModal'
-import { shikhaProfile } from '@/data/profileData'
+import type { VrWorkItem } from '@/data/vrWorkData'
 
 export default function App() {
-  const [dossierOpen, setDossierOpen] = useState(false)
-  const [commandOpen, setCommandOpen] = useState(false)
-
-  useEffect(() => {
-    const onKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault()
-        setCommandOpen((v) => !v)
-      }
-    }
-    window.addEventListener('keydown', onKeyDown)
-    return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  const [selectedProject, setSelectedProject] = useState<VrWorkItem | null>(null)
+  const [resumeOpen, setResumeOpen] = useState(false)
 
   return (
-    <div className="relative min-h-screen bg-paper-50 text-ink-700">
-      <HeaderHud
-        onOpenDossier={() => setDossierOpen(true)}
-        onOpenCommand={() => setCommandOpen(true)}
-      />
+    <>
+      <BlueprintPreloader />
+      <PencilProgress />
 
       <main>
-        <HeroReactorSection onOpenDossier={() => setDossierOpen(true)} />
-        <ExperienceSection />
-        <ProjectsSection />
-        <OpenSourceSection />
-        <PipelineSimulatorSection />
-        <SkillsSection />
-        <EducationAndContactSection onOpenDossier={() => setDossierOpen(true)} />
+        <PaperHero onOpenResume={() => setResumeOpen(true)} />
+        <WorkIntroStage />
+        <VrHeadsetDive />
+        <VrCurvedWorkGallery onSelectProject={setSelectedProject} />
+        <InteractiveBrowserSection onOpenResume={() => setResumeOpen(true)} />
+        <OutroAndSummitFooter onOpenResume={() => setResumeOpen(true)} />
       </main>
 
-      <footer className="border-t border-paper-200 bg-paper-50 py-10">
-        <div className="page-wrap flex flex-wrap items-center justify-between gap-4 text-xs text-ink-400">
-          <div>
-            <span className="font-medium text-ink-950">{shikhaProfile.name}</span> · Software Engineer
-          </div>
-          <a
-            href="#overview"
-            aria-label="Back to top"
-            className="btn-subtle px-3 py-1.5 text-xs"
-          >
-            <ArrowUp className="h-3.5 w-3.5" />
-            <span>Top</span>
-          </a>
-        </div>
-      </footer>
-
-      <CvDossierModal open={dossierOpen} onClose={() => setDossierOpen(false)} />
-      <CommandPaletteModal
-        open={commandOpen}
-        onClose={() => setCommandOpen(false)}
-        onOpenDossier={() => setDossierOpen(true)}
+      <CaseStudyOverlayModal
+        project={selectedProject}
+        onClose={() => setSelectedProject(null)}
       />
-    </div>
+      <CvDossierModal open={resumeOpen} onClose={() => setResumeOpen(false)} />
+    </>
   )
 }
+
 
