@@ -1,36 +1,48 @@
 import { useState } from 'react'
-import { ArrowUpRight, Code2, Cpu, Database, Download, FileText, GitPullRequest, Layers, Terminal } from 'lucide-react'
+import { ArrowUpRight, Download, FileText, GitPullRequest, Layers, Terminal } from 'lucide-react'
 import { shikhaProfile } from '@/data/profileData'
 
-const FOOTPRINT = [
-  {
-    name: 'Alan Core Systems',
-    kind: 'Software Engineering Intern',
-    metric: '40m → <10m SQL',
-    href: '#experience',
-    icon: Database,
-  },
-  {
-    name: 'Delasso Clothing',
-    kind: 'Software Development Intern',
-    metric: 'ACID Python ETL',
-    href: '#experience',
-    icon: Layers,
-  },
-  {
-    name: 'Apache Foundation',
-    kind: 'Apache NuttX & Apache Beam',
-    metric: '11+ Merged PRs',
-    href: '#work',
-    icon: Cpu,
-  },
-  {
-    name: 'Python Ecosystem',
-    kind: 'vacanza/holidays & SageMath',
-    metric: '41+ Merged PRs',
-    href: '#work',
-    icon: Code2,
-  },
+function BrandMark({ kind }: { kind: 'alancore' | 'delasso' | 'apache' | 'python' }) {
+  if (kind === 'alancore') {
+    return (
+      <svg viewBox="0 0 32 32" className="hero-org-mark" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#242620" />
+        <path d="M16 7L24 23H20.2L18.5 19.2H13.5L11.8 23H8L16 7ZM14.7 16.2H17.3L16 13.1L14.7 16.2Z" fill="#f1f0eb" />
+        <circle cx="24" cy="9" r="3" fill="#e25531" />
+      </svg>
+    )
+  }
+  if (kind === 'delasso') {
+    return (
+      <svg viewBox="0 0 32 32" className="hero-org-mark" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#e6e4dc" stroke="#242620" strokeWidth="1.5" />
+        <path d="M10 9H16.5C20.6 9 23.5 11.9 23.5 16C23.5 20.1 20.6 23 16.5 23H10V9ZM13.4 12.1V19.9H16.3C18.6 19.9 20.1 18.3 20.1 16C20.1 13.7 18.6 12.1 16.3 12.1H13.4Z" fill="#242620" />
+      </svg>
+    )
+  }
+  if (kind === 'apache') {
+    return (
+      <svg viewBox="0 0 32 32" className="hero-org-mark" aria-hidden="true">
+        <rect width="32" height="32" rx="8" fill="#e25531" />
+        <path d="M21.5 6.5C16.5 9.5 12.2 15.2 10.5 24.5C13.8 21.8 18.2 18.2 22.5 11.5C23.2 9.5 22.8 7.5 21.5 6.5Z" fill="#fff" />
+        <path d="M10.5 24.5L8.5 26.5M14.5 18.5L19.5 17.5" stroke="#242620" strokeWidth="1.8" strokeLinecap="round" />
+      </svg>
+    )
+  }
+  return (
+    <svg viewBox="0 0 32 32" className="hero-org-mark" aria-hidden="true">
+      <rect width="32" height="32" rx="8" fill="#242620" />
+      <path d="M15.8 7C12.2 7 11.5 8.6 11.5 10.5V12.5H16V13.5H9.8C7.8 13.5 6.5 15 6.5 17.8C6.5 20.6 7.8 22 9.8 22H11.5V19.8C11.5 17.8 13 16.3 15 16.3H19C20.6 16.3 21.8 15.1 21.8 13.5V10.5C21.8 8.4 20 7 15.8 7Z" fill="#f1f0eb" />
+      <circle cx="19.5" cy="21.5" r="3.2" fill="#4f9d69" />
+    </svg>
+  )
+}
+
+const ORGS: { name: string; kind: 'alancore' | 'delasso' | 'apache' | 'python'; badge?: string }[] = [
+  { name: 'Alan Core', kind: 'alancore' },
+  { name: 'Delasso', kind: 'delasso' },
+  { name: 'Apache NuttX & Beam', kind: 'apache' },
+  { name: 'Python & SageMath', kind: 'python', badge: '50+ merged PRs' },
 ]
 
 const LAYERS = [
@@ -215,39 +227,24 @@ export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
         </div>
       </div>
 
-      <div className="hero-footprint">
-        <div className="hero-footprint-head">
-          <p className="section-label" style={{ margin: 0 }}>Experience & Open-Source Footprint</p>
-          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-ink-dim)' }}>
-            50+ Merged Upstream Pull Requests
-          </span>
-        </div>
-
-        <div className="hero-footprint-grid">
-          {FOOTPRINT.map((item) => {
-            const Icon = item.icon
-            return (
-              <a key={item.name} href={item.href} className="hero-footprint-card">
-                <div style={{ display: 'flex', alignItems: 'center', gap: 11, minWidth: 0 }}>
-                  <span className="hero-footprint-icon">
-                    <Icon size={16} />
-                  </span>
-                  <div style={{ minWidth: 0 }}>
-                    <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--color-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {item.name}
-                    </div>
-                    <div style={{ fontSize: 11.5, color: 'var(--color-ink-dim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
-                      {item.kind}
-                    </div>
-                  </div>
-                </div>
-                <span className="bpill bpill-accent" style={{ flexShrink: 0, fontSize: 10.5, padding: '3px 8px' }}>
-                  {item.metric}
+      <div className="hero-context" style={{ borderTop: '1px solid var(--color-line)' }}>
+        <p className="section-label">Experience & Open Source</p>
+        <ul className="hero-orgs" aria-label="Places I’ve built">
+          {ORGS.map((o) => (
+            <li key={o.name} className={`hero-org${o.badge ? ' hero-org--current' : ''}`}>
+              <BrandMark kind={o.kind} />
+              <span className="hero-org-name" style={{ fontSize: 'clamp(20px, 1.75vw, 27px)' }}>
+                {o.name}
+              </span>
+              {o.badge && (
+                <span className="hero-org-now">
+                  <span className="hero-org-now-dot" aria-hidden="true" />
+                  {o.badge}
                 </span>
-              </a>
-            )
-          })}
-        </div>
+              )}
+            </li>
+          ))}
+        </ul>
       </div>
     </header>
   )
