@@ -40,18 +40,40 @@ export function CaseStudyOverlayModal({
           </div>
 
           <div className="case-overlay-scroll paper-grain">
-            <div className="mx-auto max-w-4xl px-6 py-12 sm:px-12">
-              <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent-ink)]">
-                {project.org}
-              </p>
-              <h2 className="mt-2 font-serif text-4xl font-normal text-[var(--color-ink)] sm:text-5xl">
+            <div style={{ maxWidth: 960, margin: '0 auto', padding: '44px 28px 64px' }}>
+              <p className="bpage-kicker">{project.org}</p>
+              <h2
+                style={{
+                  marginTop: 8,
+                  fontFamily: 'var(--font-serif)',
+                  fontSize: 'clamp(32px, 4vw, 48px)',
+                  fontWeight: 400,
+                  lineHeight: 1.08,
+                  color: 'var(--color-ink)',
+                }}
+              >
                 {project.title}
               </h2>
-              <p className="mt-4 text-lg leading-relaxed text-[var(--color-ink-dim)]">
+              <p
+                style={{
+                  marginTop: 14,
+                  fontSize: 16.5,
+                  lineHeight: 1.65,
+                  color: 'var(--color-ink-dim)',
+                }}
+              >
                 {project.summary}
               </p>
 
-              <div className="mt-6 flex flex-wrap gap-3">
+              <div
+                style={{
+                  marginTop: 22,
+                  display: 'flex',
+                  flexWrap: 'wrap',
+                  alignItems: 'center',
+                  gap: 12,
+                }}
+              >
                 {project.liveHref && (
                   <a
                     href={project.liveHref}
@@ -68,13 +90,31 @@ export function CaseStudyOverlayModal({
                   target="_blank"
                   rel="noopener noreferrer"
                   className="snipbox-close"
+                  style={{ textDecoration: 'none' }}
                 >
-                  <span>Inspect source / PRs</span>
+                  <svg
+                    viewBox="0 0 24 24"
+                    width="16"
+                    height="16"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 2.9-.39c.98 0 1.97.13 2.9.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z" />
+                  </svg>
+                  <span>GitHub</span>
                   <span aria-hidden="true">↗</span>
                 </a>
               </div>
 
-              <div className="mt-8 overflow-hidden rounded-2xl border border-[var(--color-line)] bg-[#141212]">
+              <div
+                style={{
+                  marginTop: 28,
+                  overflow: 'hidden',
+                  borderRadius: 16,
+                  border: '1px solid var(--color-line)',
+                  background: '#141212',
+                }}
+              >
                 {project.video ? (
                   <video
                     src={project.video}
@@ -83,19 +123,38 @@ export function CaseStudyOverlayModal({
                     muted
                     loop
                     playsInline
-                    className="w-full"
+                    style={{ width: '100%', display: 'block' }}
                   />
                 ) : (
-                  <img src={project.image} alt={project.title} className="w-full" />
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    style={{ width: '100%', display: 'block' }}
+                  />
                 )}
               </div>
 
-              <div className="mt-10 grid gap-8 lg:grid-cols-2">
+              <div
+                style={{
+                  marginTop: 32,
+                  display: 'grid',
+                  gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))',
+                  gap: 28,
+                }}
+              >
                 <div>
-                  <h3 className="font-serif text-2xl text-[var(--color-ink)]">
+                  <h3
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: 26,
+                      fontWeight: 400,
+                      color: 'var(--color-ink)',
+                      marginBottom: 14,
+                    }}
+                  >
                     Engineering highlights
                   </h3>
-                  <ul className="stp-decisions mt-4">
+                  <ul className="stp-decisions">
                     {project.bullets.map((b, i) => (
                       <li key={i}>{b}</li>
                     ))}
@@ -103,10 +162,30 @@ export function CaseStudyOverlayModal({
                 </div>
 
                 <div>
-                  <h3 className="font-serif text-2xl text-[var(--color-ink)]">
+                  <h3
+                    style={{
+                      fontFamily: 'var(--font-serif)',
+                      fontSize: 26,
+                      fontWeight: 400,
+                      color: 'var(--color-ink)',
+                      marginBottom: 14,
+                    }}
+                  >
                     Implementation excerpt
                   </h3>
-                  <pre className="mt-4 overflow-x-auto rounded-2xl border border-[var(--color-line)] bg-white p-5 font-mono text-xs leading-relaxed text-[var(--color-ink)]">
+                  <pre
+                    style={{
+                      overflowX: 'auto',
+                      borderRadius: 14,
+                      border: '1px solid var(--color-line)',
+                      background: '#ffffff',
+                      padding: 18,
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 12,
+                      lineHeight: 1.6,
+                      color: 'var(--color-ink)',
+                    }}
+                  >
                     {project.codeSnippet}
                   </pre>
                 </div>
