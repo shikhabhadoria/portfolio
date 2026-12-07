@@ -1,12 +1,36 @@
 import { useState } from 'react'
-import { ArrowUpRight, Download, FileText, GitPullRequest, Layers, Terminal } from 'lucide-react'
+import { ArrowUpRight, Code2, Cpu, Database, Download, FileText, GitPullRequest, Layers, Terminal } from 'lucide-react'
 import { shikhaProfile } from '@/data/profileData'
 
-const ORGS = [
-  { name: 'Alan Core Systems', badge: 'A' },
-  { name: 'Delasso Clothing', badge: 'D' },
-  { name: 'Apache Software Foundation', badge: 'ASF' },
-  { name: 'Python Software Foundation', badge: 'PSF' },
+const FOOTPRINT = [
+  {
+    name: 'Alan Core Systems',
+    kind: 'Software Engineering Intern',
+    metric: '40m → <10m SQL',
+    href: '#experience',
+    icon: Database,
+  },
+  {
+    name: 'Delasso Clothing',
+    kind: 'Software Development Intern',
+    metric: 'ACID Python ETL',
+    href: '#experience',
+    icon: Layers,
+  },
+  {
+    name: 'Apache Foundation',
+    kind: 'Apache NuttX & Apache Beam',
+    metric: '11+ Merged PRs',
+    href: '#work',
+    icon: Cpu,
+  },
+  {
+    name: 'Python Ecosystem',
+    kind: 'vacanza/holidays & SageMath',
+    metric: '41+ Merged PRs',
+    href: '#work',
+    icon: Code2,
+  },
 ]
 
 const LAYERS = [
@@ -191,16 +215,39 @@ export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
         </div>
       </div>
 
-      <div className="hero-context">
-        <p className="section-label">Experience & Open Source</p>
-        <ul className="hero-orgs" aria-label="Places I’ve built">
-          {ORGS.map((o) => (
-            <li key={o.name} className="hero-org">
-              <span className="hero-org-mark hero-org-mark--mono" aria-hidden="true">{o.badge}</span>
-              <span className="hero-org-name">{o.name}</span>
-            </li>
-          ))}
-        </ul>
+      <div className="hero-footprint">
+        <div className="hero-footprint-head">
+          <p className="section-label" style={{ margin: 0 }}>Experience & Open-Source Footprint</p>
+          <span style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-ink-dim)' }}>
+            50+ Merged Upstream Pull Requests
+          </span>
+        </div>
+
+        <div className="hero-footprint-grid">
+          {FOOTPRINT.map((item) => {
+            const Icon = item.icon
+            return (
+              <a key={item.name} href={item.href} className="hero-footprint-card">
+                <div style={{ display: 'flex', alignItems: 'center', gap: 11, minWidth: 0 }}>
+                  <span className="hero-footprint-icon">
+                    <Icon size={16} />
+                  </span>
+                  <div style={{ minWidth: 0 }}>
+                    <div style={{ fontSize: 13.5, fontWeight: 600, color: 'var(--color-ink)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {item.name}
+                    </div>
+                    <div style={{ fontSize: 11.5, color: 'var(--color-ink-dim)', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {item.kind}
+                    </div>
+                  </div>
+                </div>
+                <span className="bpill bpill-accent" style={{ flexShrink: 0, fontSize: 10.5, padding: '3px 8px' }}>
+                  {item.metric}
+                </span>
+              </a>
+            )
+          })}
+        </div>
       </div>
     </header>
   )

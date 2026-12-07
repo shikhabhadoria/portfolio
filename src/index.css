@@ -250,5 +250,66 @@
   border-bottom: 1px solid var(--color-line);
 }
 
+/* Hero Engineering Footprint Strip */
+.hero-footprint {
+  border-top: 1px solid var(--color-line);
+  padding-block: 22px 28px;
+}
+.hero-footprint-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.hero-footprint-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 1023px) {
+  .hero-footprint-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 560px) {
+  .hero-footprint-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.hero-footprint-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+  border-radius: 14px;
+  background: #ffffff;
+  border: 1px solid var(--color-line);
+  text-decoration: none;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.hero-footprint-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--color-ink);
+  box-shadow: 0 10px 24px rgba(36, 38, 32, 0.07);
+}
+.hero-footprint-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--color-paper);
+  border: 1px solid var(--color-line);
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: var(--color-ink);
+}
+.hero-footprint-card:hover .hero-footprint-icon {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+
 
 

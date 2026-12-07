@@ -92,12 +92,8 @@ export function VrHeadsetDive() {
           style={{ opacity: headerOpacity, y: headerY }}
           className="pointer-events-none absolute inset-x-0 top-[10%] z-10 px-6 text-center"
         >
-          <p className="font-mono text-xs uppercase tracking-widest text-[var(--color-accent-ink)]">
-            01 / Spatial Architecture Lab
-          </p>
           <h2
             style={{
-              marginTop: 8,
               fontSize: 'clamp(28px, 4vw, 52px)',
               fontWeight: 600,
               letterSpacing: '-0.03em',
