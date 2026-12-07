@@ -1,50 +1,39 @@
 @import 'tailwindcss';
 
 /* ------------------------------------------------------------------ *
- *  Obsidian Foundry Design System — Shikha Bhadoria
- *  Warm Carbon, Burnished Amber-Copper & Emerald Telemetry
+ *  Subtle Light Editorial Portfolio System — Shikha Bhadoria
+ *  Warm Porcelain Paper, Charcoal Ink & Mineral Sage
  * ------------------------------------------------------------------ */
 @theme {
-  --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-display: 'Syne', 'Plus Jakarta Sans', sans-serif;
-  --font-serif: 'Fraunces', Georgia, serif;
-  --font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif: 'Newsreader', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
-  /* Warm obsidian carbon surfaces */
-  --color-obsidian-950: #070605;
-  --color-obsidian-900: #0d0c0a;
-  --color-obsidian-850: #13110e;
-  --color-obsidian-800: #1a1713;
-  --color-obsidian-700: #26221c;
-  --color-obsidian-600: #383128;
+  /* Warm porcelain & paper surfaces */
+  --color-paper-50: #faf9f6;
+  --color-paper-100: #f3f1ec;
+  --color-paper-150: #ece9e2;
+  --color-paper-200: #e4e0d8;
+  --color-paper-300: #d1ccc2;
 
-  /* Warm alabaster & sandstone text tones */
-  --color-sand-50: #faf7f2;
-  --color-sand-100: #f0eae0;
-  --color-sand-200: #dcd3c4;
-  --color-sand-300: #bdb19e;
-  --color-sand-400: #968976;
-  --color-sand-500: #706555;
+  /* Crisp ink tones */
+  --color-ink-950: #141413;
+  --color-ink-800: #292827;
+  --color-ink-700: #3f3e3c;
+  --color-ink-500: #6b6965;
+  --color-ink-400: #94918b;
 
-  /* Molten Amber / Copper primary accents */
-  --color-amber-300: #fcd34d;
-  --color-amber-400: #fbbf24;
-  --color-amber-500: #f59e0b;
-  --color-copper-400: #fb923c;
-  --color-copper-500: #f97316;
-
-  /* Jade / Emerald pipeline signals */
-  --color-jade-300: #6ee7b7;
-  --color-jade-400: #34d399;
-  --color-jade-500: #10b981;
-
-  /* Rose kernel accent */
-  --color-rose-400: #fb7185;
+  /* Single restrained mineral-sage accent */
+  --color-sage-700: #1f513f;
+  --color-sage-600: #296952;
+  --color-sage-500: #368267;
+  --color-sage-100: #e6f0ec;
+  --color-sage-50: #f2f7f5;
 }
 
 @layer base {
   * {
-    border-color: color-mix(in oklab, var(--color-obsidian-600) 60%, transparent);
+    border-color: var(--color-paper-200);
   }
 
   html {
@@ -54,115 +43,80 @@
 
   body {
     margin: 0;
-    background-color: var(--color-obsidian-950);
-    color: var(--color-sand-200);
+    background-color: var(--color-paper-50);
+    color: var(--color-ink-700);
     font-family: var(--font-sans);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
     -webkit-font-smoothing: antialiased;
     text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 
   ::selection {
-    background: color-mix(in oklab, var(--color-amber-500) 35%, transparent);
-    color: var(--color-sand-50);
+    background: var(--color-sage-100);
+    color: var(--color-ink-950);
   }
 
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    color: var(--color-sand-50);
-    letter-spacing: -0.025em;
+    color: var(--color-ink-950);
+    letter-spacing: -0.02em;
   }
 
-  ::-webkit-scrollbar { width: 9px; height: 9px; }
-  ::-webkit-scrollbar-track { background: var(--color-obsidian-950); }
+  ::-webkit-scrollbar { width: 8px; height: 8px; }
+  ::-webkit-scrollbar-track { background: var(--color-paper-50); }
   ::-webkit-scrollbar-thumb {
-    background: var(--color-obsidian-700);
+    background: var(--color-paper-300);
     border-radius: 999px;
-    border: 2px solid var(--color-obsidian-950);
   }
-  ::-webkit-scrollbar-thumb:hover { background: var(--color-amber-500); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--color-ink-400); }
 }
 
 @layer components {
-  .shell-container {
-    @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10;
+  .page-wrap {
+    @apply mx-auto w-full max-w-5xl px-6 sm:px-8;
   }
 
-  .foundry-panel {
-    background: linear-gradient(
-      155deg,
-      color-mix(in oklab, var(--color-obsidian-850) 88%, transparent) 0%,
-      color-mix(in oklab, var(--color-obsidian-900) 94%, transparent) 100%
-    );
-    backdrop-filter: blur(18px) saturate(140%);
-    border: 1px solid color-mix(in oklab, var(--color-obsidian-600) 65%, transparent);
-    box-shadow:
-      0 1px 0 0 color-mix(in oklab, #fff 7%, transparent) inset,
-      0 24px 64px -28px rgba(0, 0, 0, 0.88);
+  .surface-card {
+    background-color: #ffffff;
+    border: 1px solid var(--color-paper-200);
+    border-radius: 1.25rem;
+    box-shadow: 0 1px 2px rgba(20, 20, 19, 0.03), 0 12px 32px -16px rgba(20, 20, 19, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
   }
 
-  .foundry-panel-interactive {
-    @apply transition-all duration-300;
-  }
-  .foundry-panel-interactive:hover {
-    border-color: color-mix(in oklab, var(--color-amber-400) 45%, transparent);
-    box-shadow:
-      0 1px 0 0 color-mix(in oklab, var(--color-amber-300) 18%, transparent) inset,
-      0 28px 70px -28px rgba(245, 158, 11, 0.16);
+  .surface-card-hover:hover {
+    border-color: var(--color-paper-300);
+    box-shadow: 0 2px 4px rgba(20, 20, 19, 0.04), 0 20px 40px -20px rgba(20, 20, 19, 0.09);
   }
 
-  .telemetry-tag {
-    @apply inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em];
-    color: var(--color-amber-400);
+  .section-kicker {
+    @apply font-mono text-xs tracking-wide text-ink-400;
   }
 
-  .amber-gradient-text {
-    background: linear-gradient(
-      110deg,
-      var(--color-sand-50) 0%,
-      var(--color-amber-300) 48%,
-      var(--color-copper-400) 78%,
-      var(--color-jade-300) 100%
-    );
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .btn-ink {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-ink-950 px-4 py-2 text-sm font-medium text-paper-50 transition-all duration-150;
   }
-
-  .btn-molten {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2.5 rounded-xl px-5 py-3 text-sm font-semibold transition-all duration-200;
-    color: var(--color-obsidian-950);
-    background: linear-gradient(135deg, var(--color-amber-300) 0%, var(--color-amber-500) 55%, var(--color-copper-500) 100%);
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.35) inset,
-      0 12px 28px -10px rgba(245, 158, 11, 0.55);
-  }
-  .btn-molten:hover {
+  .btn-ink:hover {
+    background-color: var(--color-ink-800);
     transform: translateY(-1px);
-    box-shadow:
-      0 1px 0 0 rgba(255, 255, 255, 0.45) inset,
-      0 16px 34px -8px rgba(245, 158, 11, 0.7);
   }
 
-  .btn-console {
-    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200;
-    background: color-mix(in oklab, var(--color-obsidian-800) 80%, transparent);
-    border: 1px solid color-mix(in oklab, var(--color-obsidian-600) 80%, transparent);
-    color: var(--color-sand-100);
+  .btn-subtle {
+    @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-paper-200 bg-white px-4 py-2 text-sm font-medium text-ink-800 transition-all duration-150;
   }
-  .btn-console:hover {
-    border-color: color-mix(in oklab, var(--color-amber-400) 55%, transparent);
-    color: var(--color-amber-300);
-    background: color-mix(in oklab, var(--color-obsidian-700) 75%, transparent);
+  .btn-subtle:hover {
+    border-color: var(--color-paper-300);
+    background-color: var(--color-paper-100);
+  }
+
+  .pill-tag {
+    @apply inline-flex items-center rounded-md border border-paper-200 bg-paper-100/70 px-2.5 py-0.5 font-mono text-xs text-ink-700;
   }
 }
 
-.blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(245, 158, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(245, 158, 11, 0.045) 1px, transparent 1px),
-    linear-gradient(to right, rgba(255, 255, 255, 0.015) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
-  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
-  mask-image: radial-gradient(ellipse 90% 75% at 50% 15%, black 25%, transparent 85%);
+.paper-grid {
+  background-image: radial-gradient(rgba(20, 20, 19, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+  mask-image: radial-gradient(ellipse 80% 70% at 50% 30%, black 20%, transparent 80%);
 }
+

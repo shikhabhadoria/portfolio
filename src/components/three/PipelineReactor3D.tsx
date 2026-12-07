@@ -1,13 +1,6 @@
 import { useMemo, useRef, useState } from 'react'
 import { Canvas, useFrame } from '@react-three/fiber'
-import {
-  AdaptiveDpr,
-  Float,
-  Line,
-  MeshDistortMaterial,
-  OrbitControls,
-  Sparkles,
-} from '@react-three/drei'
+import { AdaptiveDpr, Float, Line, OrbitControls } from '@react-three/drei'
 import * as THREE from 'three'
 import {
   REACTOR_NODES,
@@ -15,203 +8,100 @@ import {
   type ReactorStage,
 } from '@/data/reactorNodesData'
 
-const STAGE_COLORS: Record<ReactorStage, { core: string; emissive: string; ring: string }> = {
-  all: { core: '#f59e0b', emissive: '#9a3412', ring: '#10b981' },
-  ai: { core: '#fbbf24', emissive: '#b45309', ring: '#f59e0b' },
-  sql: { core: '#10b981', emissive: '#065f46', ring: '#34d399' },
-  kernel: { core: '#fb7185', emissive: '#9f1239', ring: '#f43f5e' },
-}
+function SculpturalCore({ stage }: { stage: ReactorStage }) {
+  const groupRef = useRef<THREE.Group>(null)
+  const ringARef = useRef<THREE.Mesh>(null)
+  const ringBRef = useRef<THREE.Mesh>(null)
+  const wireColor = stage === 'sql' ? '#1f513f' : stage === 'kernel' ? '#3f3e3c' : '#296952'
 
-function GyroCore({ stage, burstTick }: { stage: ReactorStage; burstTick: number }) {
-  const coreRef = useRef<THREE.Group>(null)
-  const ring1Ref = useRef<THREE.Mesh>(null)
-  const ring2Ref = useRef<THREE.Mesh>(null)
-  const ring3Ref = useRef<THREE.Mesh>(null)
-  const pulseEnergy = useRef(0)
-  const lastBurst = useRef(burstTick)
-
-  const palette = STAGE_COLORS[stage]
-
-  useFrame((_, delta) => {
-    if (burstTick !== lastBurst.current) {
-      lastBurst.current = burstTick
-      pulseEnergy.current = 1.0
+  useFrame((state, delta) => {
+    if (groupRef.current) {
+      groupRef.current.rotation.y += delta * 0.16
+      groupRef.current.rotation.x = Math.sin(state.clock.elapsedTime * 0.4) * 0.15 + state.pointer.y * 0.18
+      groupRef.current.rotation.z = state.pointer.x * 0.15
     }
-    pulseEnergy.current = Math.max(0, pulseEnergy.current - delta * 1.1)
-    const boost = 1 + pulseEnergy.current * 2.4
-
-
-    if (coreRef.current) {
-      coreRef.current.rotation.y += delta * 0.28 * boost
-      coreRef.current.rotation.x += delta * 0.14 * boost
-      const s = 1 + pulseEnergy.current * 0.16
-      coreRef.current.scale.lerp(new THREE.Vector3(s, s, s), 0.15)
+    if (ringARef.current) {
+      ringARef.current.rotation.z += delta * 0.22
+      ringARef.current.rotation.x = Math.PI * 0.32
     }
-    if (ring1Ref.current) {
-      ring1Ref.current.rotation.z += delta * 0.45 * boost
-      ring1Ref.current.rotation.x = Math.PI * 0.28
-    }
-    if (ring2Ref.current) {
-      ring2Ref.current.rotation.y -= delta * 0.35 * boost
-      ring2Ref.current.rotation.z = -Math.PI * 0.22
-    }
-    if (ring3Ref.current) {
-      ring3Ref.current.rotation.x += delta * 0.25 * boost
-      ring3Ref.current.rotation.y = Math.PI * 0.35
+    if (ringBRef.current) {
+      ringBRef.current.rotation.y -= delta * 0.18
+      ringBRef.current.rotation.z = -Math.PI * 0.24
     }
   })
 
   return (
     <group>
-      <group ref={coreRef}>
-        {/* Outer architectural dodecahedron wireframe */}
+      <group ref={groupRef}>
         <mesh>
-          <dodecahedronGeometry args={[1.15, 0]} />
-          <meshBasicMaterial color={palette.core} wireframe transparent opacity={0.35} />
+          <torusKnotGeometry args={[0.74, 0.21, 128, 32, 2, 3]} />
+          <meshPhysicalMaterial color="#f5f3ee" roughness={0.22} metalness={0.08} clearcoat={0.7} />
         </mesh>
-
-        {/* Inner molten crystalline core */}
         <mesh>
-          <octahedronGeometry args={[0.78, 2]} />
-          <MeshDistortMaterial
-            color={palette.core}
-            emissive={palette.emissive}
-            emissiveIntensity={0.95}
-            roughness={0.18}
-            metalness={0.88}
-            distort={0.24}
-            speed={2.1}
-          />
+          <icosahedronGeometry args={[1.22, 1]} />
+          <meshBasicMaterial color={wireColor} wireframe transparent opacity={0.16} />
         </mesh>
       </group>
-
-      {/* Ring 1: Ingestion & AI inference */}
-      <mesh ref={ring1Ref}>
-        <torusGeometry args={[1.55, 0.018, 16, 100]} />
-        <meshStandardMaterial
-          color="#f59e0b"
-          emissive="#f59e0b"
-          emissiveIntensity={stage === 'ai' || stage === 'all' ? 1.6 : 0.4}
-        />
+      <mesh ref={ringARef}>
+        <torusGeometry args={[1.7, 0.008, 16, 120]} />
+        <meshStandardMaterial color="#1f513f" roughness={0.4} metalness={0.3} />
       </mesh>
-
-      {/* Ring 2: Transactional ACID SQL Engine */}
-      <mesh ref={ring2Ref}>
-        <torusGeometry args={[1.92, 0.016, 16, 100]} />
-        <meshStandardMaterial
-          color="#10b981"
-          emissive="#10b981"
-          emissiveIntensity={stage === 'sql' || stage === 'all' ? 1.6 : 0.4}
-        />
-      </mesh>
-
-      {/* Ring 3: RTOS Kernel & Open-Source Bus */}
-      <mesh ref={ring3Ref}>
-        <torusGeometry args={[2.28, 0.014, 16, 100]} />
-        <meshStandardMaterial
-          color="#fb7185"
-          emissive="#fb7185"
-          emissiveIntensity={stage === 'kernel' || stage === 'all' ? 1.5 : 0.35}
-        />
+      <mesh ref={ringBRef}>
+        <torusGeometry args={[2.12, 0.007, 16, 120]} />
+        <meshStandardMaterial color="#8c8881" roughness={0.5} metalness={0.2} />
       </mesh>
     </group>
   )
 }
 
-interface SatelliteProps {
+function OrbitingNodes({
+  stage,
+  selectedNodeId,
+  onSelectNode,
+}: {
   stage: ReactorStage
-  burstTick: number
   selectedNodeId: string | null
   onSelectNode: (node: ReactorNodeInfo | null) => void
-}
-
-function SatelliteNodes({ stage, burstTick, selectedNodeId, onSelectNode }: SatelliteProps) {
+}) {
   const clusterRef = useRef<THREE.Group>(null)
-  const packetRefs = useRef<Record<string, THREE.Mesh | null>>({})
-  const nodeGroupRefs = useRef<Record<string, THREE.Group | null>>({})
-  const phases = useRef<number[]>(REACTOR_NODES.map((_, i) => i / REACTOR_NODES.length))
+  const nodeRefs = useRef<Record<string, THREE.Group | null>>({})
   const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const burstBoost = useRef(0)
-  const prevBurst = useRef(burstTick)
-
-  const activeNodes = useMemo(() => REACTOR_NODES, [])
+  const nodes = useMemo(() => REACTOR_NODES, [])
 
   useFrame((_, delta) => {
-    if (burstTick !== prevBurst.current) {
-      prevBurst.current = burstTick
-      burstBoost.current = 1.0
-    }
-    burstBoost.current = Math.max(0, burstBoost.current - delta * 0.9)
-    if (clusterRef.current && !hoveredId) {
-      clusterRef.current.rotation.y += delta * (0.09 + burstBoost.current * 0.25)
-    }
-
-    activeNodes.forEach((n, idx) => {
+    if (clusterRef.current && !hoveredId) clusterRef.current.rotation.y += delta * 0.07
+    nodes.forEach((n) => {
       const isMatch = stage === 'all' || n.stage === stage
       const isHot = hoveredId === n.id || selectedNodeId === n.id
-      const g = nodeGroupRefs.current[n.id]
+      const g = nodeRefs.current[n.id]
       if (g) {
-        const s = isHot ? 1.42 : isMatch ? 1.05 : 0.72
+        const s = isHot ? 1.35 : isMatch ? 1.0 : 0.75
         g.scale.lerp(new THREE.Vector3(s, s, s), Math.min(1, delta * 10))
-      }
-
-      const pkt = packetRefs.current[n.id]
-      if (pkt) {
-        const speed = (isHot ? 0.95 : isMatch ? 0.42 : 0.18) + burstBoost.current * 1.15
-        phases.current[idx] = (phases.current[idx] + delta * speed) % 1
-        const t = phases.current[idx]
-        pkt.position.set(n.pos[0] * (1 - t), n.pos[1] * (1 - t), n.pos[2] * (1 - t))
-        const mat = pkt.material as THREE.MeshBasicMaterial
-        mat.opacity = Math.sin(t * Math.PI) * (isMatch ? 0.95 : 0.3)
       }
     })
   })
 
   function handleHover(node: ReactorNodeInfo | null) {
     setHoveredId(node?.id ?? null)
-    onSelectNode(node)
+    if (node) onSelectNode(node)
     document.body.style.cursor = node ? 'pointer' : ''
   }
 
   return (
     <group ref={clusterRef}>
-      {activeNodes.map((n) => {
+      {nodes.map((n) => {
         const isMatch = stage === 'all' || n.stage === stage
         const isHot = hoveredId === n.id || selectedNodeId === n.id
+        const dotColor = isHot ? '#1f513f' : isMatch ? '#296952' : '#94918b'
         return (
           <group key={n.id}>
-            <Line
-              points={[[0, 0, 0], n.pos]}
-              color={n.color}
-              lineWidth={isHot ? 1.8 : isMatch ? 1.1 : 0.5}
-              transparent
-              opacity={isHot ? 0.75 : isMatch ? 0.38 : 0.14}
-            />
-            <mesh ref={(el) => void (packetRefs.current[n.id] = el)}>
-              <octahedronGeometry args={[0.065, 0]} />
-              <meshBasicMaterial color={n.color} transparent opacity={0.8} />
-            </mesh>
-            <Float speed={1.8} floatIntensity={0.45} rotationIntensity={0.35}>
+            <Line points={[[0, 0, 0], n.pos]} color={isHot ? '#1f513f' : '#c6c1b7'} lineWidth={isHot ? 1.4 : 0.8} transparent opacity={isHot ? 0.7 : 0.45} />
+            <Float speed={1.4} floatIntensity={0.35} rotationIntensity={0.2}>
               <group position={n.pos}>
-                <group ref={(el) => void (nodeGroupRefs.current[n.id] = el)}>
+                <group ref={(el) => void (nodeRefs.current[n.id] = el)}>
                   <mesh>
-                    <octahedronGeometry args={[0.17, 0]} />
-                    <meshStandardMaterial
-                      color={n.color}
-                      emissive={n.color}
-                      emissiveIntensity={isHot ? 2.4 : isMatch ? 1.35 : 0.45}
-                      roughness={0.2}
-                      metalness={0.7}
-                    />
-                  </mesh>
-                  <mesh rotation={[Math.PI / 4, Math.PI / 4, 0]}>
-                    <boxGeometry args={[0.29, 0.29, 0.29]} />
-                    <meshBasicMaterial
-                      color={n.color}
-                      wireframe
-                      transparent
-                      opacity={isHot ? 0.85 : isMatch ? 0.4 : 0.15}
-                    />
+                    <sphereGeometry args={[0.12, 24, 24]} />
+                    <meshStandardMaterial color={dotColor} roughness={0.25} metalness={0.2} />
                   </mesh>
                 </group>
                 <mesh
@@ -226,7 +116,7 @@ function SatelliteNodes({ stage, burstTick, selectedNodeId, onSelectNode }: Sate
                     document.querySelector(n.href)?.scrollIntoView({ behavior: 'smooth', block: 'start' })
                   }}
                 >
-                  <sphereGeometry args={[0.48, 12, 12]} />
+                  <sphereGeometry args={[0.45, 12, 12]} />
                   <meshBasicMaterial transparent opacity={0} depthWrite={false} />
                 </mesh>
               </group>
@@ -245,26 +135,19 @@ export interface PipelineReactor3DProps {
   onSelectNode: (node: ReactorNodeInfo | null) => void
 }
 
-export default function PipelineReactor3D({ stage, burstTick, selectedNodeId, onSelectNode }: PipelineReactor3DProps) {
+export default function PipelineReactor3D({ stage, selectedNodeId, onSelectNode }: PipelineReactor3DProps) {
   return (
-    <Canvas
-      dpr={[1, 1.8]}
-      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }}
-      camera={{ position: [0, 0.3, 6.2], fov: 42 }}
-      onPointerMissed={() => onSelectNode(null)}
-    >
-      <ambientLight intensity={0.45} />
-      <directionalLight position={[5, 6, 4]} intensity={1.8} color="#fde68a" />
-      <pointLight position={[-4, -2, -3]} intensity={42} color="#10b981" distance={15} />
-      <pointLight position={[4, 3, 2]} intensity={36} color="#f59e0b" distance={15} />
-      <Float speed={1.2} floatIntensity={0.5} rotationIntensity={0.18}>
-        <GyroCore stage={stage} burstTick={burstTick} />
+    <Canvas dpr={[1, 1.8]} gl={{ antialias: true, alpha: true, powerPreference: 'high-performance' }} camera={{ position: [0, 0.2, 6.0], fov: 40 }}>
+      <ambientLight intensity={1.35} />
+      <directionalLight position={[6, 8, 5]} intensity={2.1} color="#ffffff" />
+      <directionalLight position={[-5, -4, -3]} intensity={0.9} color="#d8e8e1" />
+      <pointLight position={[3, 2, 4]} intensity={12} color="#1f513f" distance={12} />
+      <Float speed={1.1} floatIntensity={0.4} rotationIntensity={0.12}>
+        <SculpturalCore stage={stage} />
       </Float>
-      <SatelliteNodes stage={stage} burstTick={burstTick} selectedNodeId={selectedNodeId} onSelectNode={onSelectNode} />
-      <Sparkles count={55} scale={8.5} size={1.8} speed={0.35} color="#fbbf24" opacity={0.55} />
-      <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.65} dampingFactor={0.08} enableDamping />
+      <OrbitingNodes stage={stage} selectedNodeId={selectedNodeId} onSelectNode={onSelectNode} />
+      <OrbitControls enableZoom={false} enablePan={false} rotateSpeed={0.55} dampingFactor={0.07} enableDamping />
       <AdaptiveDpr pixelated />
     </Canvas>
   )
 }
-

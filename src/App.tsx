@@ -28,7 +28,7 @@ export default function App() {
   }, [])
 
   return (
-    <div className="relative min-h-screen bg-obsidian-950 text-sand-200">
+    <div className="relative min-h-screen bg-paper-50 text-ink-700">
       <HeaderHud
         onOpenDossier={() => setDossierOpen(true)}
         onOpenCommand={() => setCommandOpen(true)}
@@ -36,30 +36,27 @@ export default function App() {
 
       <main>
         <HeroReactorSection onOpenDossier={() => setDossierOpen(true)} />
-        <PipelineSimulatorSection />
         <ExperienceSection />
-        <OpenSourceSection />
         <ProjectsSection />
+        <OpenSourceSection />
+        <PipelineSimulatorSection />
         <SkillsSection />
         <EducationAndContactSection onOpenDossier={() => setDossierOpen(true)} />
       </main>
 
-      <footer className="border-t border-obsidian-700/70 bg-obsidian-950 py-10">
-        <div className="shell-container flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-sand-400">
+      <footer className="border-t border-paper-200 bg-paper-50 py-10">
+        <div className="page-wrap flex flex-wrap items-center justify-between gap-4 text-xs text-ink-400">
           <div>
-            <span className="text-amber-300">{shikhaProfile.name}</span> · Backend Systems, Applied AI & Open Source
+            <span className="font-medium text-ink-950">{shikhaProfile.name}</span> · Software Engineer
           </div>
-          <div className="flex items-center gap-4">
-            <span>portfolio.sukuu.live</span>
-            <a
-              href="#overview"
-              aria-label="Back to top"
-              className="btn-console px-3 py-1.5 text-xs"
-            >
-              <ArrowUp className="h-3.5 w-3.5 text-amber-400" />
-              <span>Top</span>
-            </a>
-          </div>
+          <a
+            href="#overview"
+            aria-label="Back to top"
+            className="btn-subtle px-3 py-1.5 text-xs"
+          >
+            <ArrowUp className="h-3.5 w-3.5" />
+            <span>Top</span>
+          </a>
         </div>
       </footer>
 
@@ -72,3 +69,4 @@ export default function App() {
     </div>
   )
 }
+

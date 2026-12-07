@@ -1,12 +1,5 @@
 import { useState } from 'react'
-import {
-  Activity,
-  ArrowUpRight,
-  Download,
-  FileText,
-  GitPullRequest,
-  Zap,
-} from 'lucide-react'
+import { ArrowUpRight, Download, FileText, Mail, MapPin } from 'lucide-react'
 import { shikhaProfile } from '@/data/profileData'
 import {
   REACTOR_NODES,
@@ -21,88 +14,71 @@ export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => voi
   const [focusedNode, setFocusedNode] = useState<ReactorNodeInfo | null>(REACTOR_NODES[0])
 
   return (
-    <section id="overview" className="relative min-h-screen overflow-hidden pt-24 pb-16">
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(65%_55%_at_68%_35%,rgba(245,158,11,0.14),rgba(16,185,129,0.06)_48%,transparent_75%)]" />
-      <div className="blueprint-grid pointer-events-none absolute inset-0 -z-10 opacity-75" />
+    <section id="overview" className="relative overflow-hidden pt-28 pb-16 sm:pt-32 sm:pb-20">
+      <div className="paper-grid pointer-events-none absolute inset-0 -z-10" />
 
-      <div className="shell-container">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-3 border-b border-obsidian-700/70 pb-4">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-jade-500/30 bg-jade-500/10 px-3 py-1 font-mono text-xs text-jade-300">
-              <span className="h-2 w-2 animate-ping rounded-full bg-jade-400" />
-              SYSTEM ONLINE · {shikhaProfile.availability}
-            </span>
-            <span className="hidden font-mono text-xs text-sand-400 sm:inline">
-              LOC // {shikhaProfile.location}
-            </span>
-          </div>
-          <a
-            href={shikhaProfile.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="inline-flex items-center gap-1 font-mono text-xs text-amber-300 hover:underline"
-          >
-            <GitPullRequest className="h-3.5 w-3.5" />
-            github.com/{shikhaProfile.githubHandle}
-            <ArrowUpRight className="h-3.5 w-3.5" />
-          </a>
-        </div>
-
-        <div className="grid items-center gap-10 lg:grid-cols-[1.08fr_0.92fr]">
+      <div className="page-wrap">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.15fr_0.85fr]">
           <div>
-            <div className="telemetry-tag mb-3">
-              <Activity className="h-3.5 w-3.5 text-jade-400" />
-              <span>BACKEND SYSTEMS · APPLIED AI PIPELINES · OPEN SOURCE</span>
+            <div className="inline-flex items-center gap-2 rounded-full border border-paper-200 bg-white px-3 py-1 text-xs text-ink-700">
+              <span className="h-2 w-2 rounded-full bg-sage-600" />
+              <span>Open to Software Engineering roles</span>
+              <span className="text-paper-300">·</span>
+              <span className="inline-flex items-center gap-1 text-ink-500">
+                <MapPin className="h-3 w-3" /> India
+              </span>
             </div>
 
-            <h1 className="text-4xl font-extrabold tracking-tight text-sand-50 sm:text-6xl lg:text-[3.6rem] lg:leading-[1.06]">
-              Architecting{' '}
-              <span className="amber-gradient-text">transactional backends</span> &{' '}
-              <span className="font-serif italic font-normal text-amber-300">structured AI</span>{' '}
-              pipelines.
+            <h1 className="mt-6 text-4xl font-semibold tracking-tight text-ink-950 sm:text-5xl lg:text-[3.35rem] lg:leading-[1.1]">
+              Shikha Bhadoria
+              <span className="mt-2 block font-serif italic font-normal text-ink-500 sm:text-4xl">
+                Backend systems, applied AI pipelines & open source.
+              </span>
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-relaxed text-sand-200 sm:text-lg">
+            <p className="mt-6 max-w-xl text-base leading-relaxed text-ink-700 sm:text-[17px]">
               {shikhaProfile.summary}
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <button type="button" onClick={onOpenDossier} className="btn-molten">
+            <div className="mt-8 flex flex-wrap items-center gap-2.5">
+              <button type="button" onClick={onOpenDossier} className="btn-ink">
                 <FileText className="h-4 w-4" />
-                <span>Inspect Interactive CV Dossier</span>
+                <span>Read Résumé</span>
               </button>
+
               <a
                 href={shikhaProfile.cvPdfUrl}
                 download="Shikha-Bhadoria-CV.pdf"
-                className="btn-console"
+                className="btn-subtle"
               >
-                <Download className="h-4 w-4 text-amber-400" />
-                <span>Download CV (PDF)</span>
+                <Download className="h-4 w-4 text-ink-500" />
+                <span>Download PDF</span>
               </a>
-              <a href="#simulator" className="btn-console">
-                <Zap className="h-4 w-4 text-jade-400" />
-                <span>Launch Pipeline Lab</span>
-              </a>
-            </div>
 
-            <div className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
-              {shikhaProfile.heroMetrics.map((m) => (
-                <div
-                  key={m.label}
-                  className="foundry-panel foundry-panel-interactive rounded-2xl p-4"
-                >
-                  <div
-                    className="font-display text-2xl font-bold sm:text-3xl"
-                    style={{ color: m.color }}
-                  >
-                    {m.value}
-                  </div>
-                  <div className="mt-1 font-mono text-xs font-semibold text-sand-100">
-                    {m.label}
-                  </div>
-                  <div className="mt-1 text-[11px] leading-snug text-sand-400">{m.sub}</div>
-                </div>
-              ))}
+              <a
+                href={shikhaProfile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-subtle"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-ink-400" />
+              </a>
+
+              <a
+                href={shikhaProfile.linkedinUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="btn-subtle"
+              >
+                <span>LinkedIn</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-ink-400" />
+              </a>
+
+              <a href={`mailto:${shikhaProfile.email}`} className="btn-subtle">
+                <Mail className="h-3.5 w-3.5 text-ink-400" />
+                <span>Email</span>
+              </a>
             </div>
           </div>
 
@@ -114,6 +90,18 @@ export function HeroReactorSection({ onOpenDossier }: { onOpenDossier: () => voi
             focusedNode={focusedNode}
             onSelectNode={setFocusedNode}
           />
+        </div>
+
+        <div className="surface-card mt-14 grid grid-cols-2 divide-y divide-paper-200 overflow-hidden sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+          {shikhaProfile.heroMetrics.map((m) => (
+            <div key={m.label} className="p-5 sm:p-6">
+              <div className="font-serif text-2xl font-medium text-ink-950 sm:text-3xl">
+                {m.value}
+              </div>
+              <div className="mt-1 text-xs font-medium text-ink-950">{m.label}</div>
+              <div className="mt-0.5 text-xs leading-snug text-ink-500">{m.sub}</div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -19,72 +19,67 @@ export function OpenSourceRegistryCard() {
   })
 
   return (
-    <div className="foundry-panel mt-8 rounded-3xl p-6 sm:p-7">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-obsidian-700/80 pb-4">
-        <div>
-          <h3 className="text-lg font-bold text-sand-50">
-            Interactive Upstream Pull Request Explorer
-          </h3>
-          <p className="text-xs text-sand-400">
-            Filter and inspect verified merged PRs across Apache NuttX, Apache Beam, SageMath, and Python Holidays.
-          </p>
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {(['all', 'apache', 'python'] as const).map((tab) => (
+    <div className="surface-card mt-8 overflow-hidden">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-paper-200 bg-paper-50 px-5 py-4">
+        <div className="flex flex-wrap items-center gap-1.5">
+          {(
+            [
+              ['all', 'All (50+ PRs)'],
+              ['apache', 'Apache (NuttX & Beam)'],
+              ['python', 'Python & SageMath'],
+            ] as const
+          ).map(([id, label]) => (
             <button
-              key={tab}
+              key={id}
               type="button"
-              onClick={() => setFilter(tab)}
-              className={`cursor-pointer rounded-xl px-3 py-1.5 font-mono text-xs uppercase ${
-                filter === tab
-                  ? 'border border-amber-400 bg-amber-500/20 text-amber-200'
-                  : 'border border-obsidian-700 bg-obsidian-900 text-sand-400'
+              onClick={() => setFilter(id)}
+              className={`cursor-pointer rounded-full px-3 py-1 text-xs font-medium transition ${
+                filter === id
+                  ? 'bg-ink-950 text-paper-50'
+                  : 'text-ink-500 hover:bg-paper-200/70 hover:text-ink-950'
               }`}
             >
-              {tab === 'all' ? 'All Ecosystems' : tab === 'apache' ? 'Apache (C/Beam)' : 'Python & Sage'}
+              {label}
             </button>
           ))}
+        </div>
 
-          <div className="relative">
-            <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-sand-500" />
-            <input
-              type="text"
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search PR#, libc, Beam, MST..."
-              className="rounded-xl border border-obsidian-700 bg-obsidian-950 py-1.5 pl-8 pr-3 font-mono text-xs text-sand-100 placeholder:text-sand-500 focus:border-amber-400 focus:outline-none"
-            />
-          </div>
+        <div className="relative">
+          <Search className="pointer-events-none absolute left-3 top-2.5 h-3.5 w-3.5 text-ink-400" />
+          <input
+            type="text"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder="Filter PRs (e.g. libc, Beam, MST)..."
+            className="rounded-full border border-paper-200 bg-white py-1.5 pl-8 pr-3.5 text-xs text-ink-950 placeholder:text-ink-400 focus:border-ink-400 focus:outline-none"
+          />
         </div>
       </div>
 
-      <div className="mt-5 grid gap-3 md:grid-cols-2">
+      <div className="divide-y divide-paper-200">
         {filteredPRs.map((pr) => (
           <a
             key={pr.id}
             href={pr.url}
             target="_blank"
             rel="noreferrer"
-            className="group flex flex-col justify-between rounded-2xl border border-obsidian-700/80 bg-obsidian-900/75 p-4 transition hover:border-amber-400/50"
+            className="group flex flex-col justify-between gap-2 px-5 py-3.5 transition-colors hover:bg-paper-50 sm:flex-row sm:items-center"
           >
-            <div>
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-xs font-semibold text-amber-300">
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="font-mono text-xs font-medium text-sage-700">
                   {pr.repo}#{pr.number}
                 </span>
-                <span className="rounded bg-obsidian-800 px-2 py-0.5 font-mono text-[10px] text-jade-300">
-                  {pr.language} · {pr.subsystem}
+                <span className="text-sm font-medium text-ink-950 group-hover:text-sage-700">
+                  {pr.title}
                 </span>
               </div>
-              <h4 className="mt-2 font-display text-sm font-semibold text-sand-50 group-hover:text-amber-300">
-                {pr.title}
-              </h4>
-              <p className="mt-1 text-xs leading-relaxed text-sand-400">{pr.impactNote}</p>
+              <p className="mt-0.5 text-xs text-ink-500">{pr.impactNote}</p>
             </div>
-            <div className="mt-3 flex items-center justify-end font-mono text-[11px] text-sand-400 group-hover:text-amber-300">
-              <span>Inspect PR on GitHub</span>
-              <ArrowUpRight className="ml-1 h-3.5 w-3.5" />
+
+            <div className="flex shrink-0 items-center gap-2.5">
+              <span className="pill-tag">{pr.subsystem}</span>
+              <ArrowUpRight className="h-4 w-4 text-ink-400 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-ink-950" />
             </div>
           </a>
         ))}

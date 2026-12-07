@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
-import { motion, useScroll, useSpring } from 'framer-motion'
-import { FileText, Menu, Search, Terminal, X } from 'lucide-react'
+import { FileText, Menu, Search, X } from 'lucide-react'
 import { shikhaProfile } from '@/data/profileData'
 
 interface HeaderHudProps {
@@ -9,20 +8,18 @@ interface HeaderHudProps {
 }
 
 const NAV_LINKS = [
-  { id: 'overview', label: '01. Reactor' },
-  { id: 'simulator', label: '02. Pipeline Lab' },
-  { id: 'experience', label: '03. Experience' },
-  { id: 'opensource', label: '04. Open Source' },
-  { id: 'projects', label: '05. Systems' },
-  { id: 'skills', label: '06. Stack' },
-  { id: 'contact', label: '07. Dispatch' },
+  { id: 'overview', label: 'About' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Work' },
+  { id: 'opensource', label: 'Open Source' },
+  { id: 'simulator', label: 'Notes' },
+  { id: 'skills', label: 'Stack' },
+  { id: 'contact', label: 'Contact' },
 ]
 
 export function HeaderHud({ onOpenDossier, onOpenCommand }: HeaderHudProps) {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [activeSection, setActiveSection] = useState('overview')
-  const { scrollYProgress } = useScroll()
-  const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.35 })
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -31,7 +28,7 @@ export function HeaderHud({ onOpenDossier, onOpenCommand }: HeaderHudProps) {
           if (entry.isIntersecting) setActiveSection(entry.target.id)
         }
       },
-      { rootMargin: '-28% 0px -60% 0px' }
+      { rootMargin: '-25% 0px -60% 0px' }
     )
     NAV_LINKS.forEach((n) => {
       const el = document.getElementById(n.id)
@@ -41,107 +38,81 @@ export function HeaderHud({ onOpenDossier, onOpenCommand }: HeaderHudProps) {
   }, [])
 
   return (
-    <>
-      <motion.div
-        className="fixed inset-x-0 top-0 z-50 h-[2px] origin-left bg-gradient-to-r from-amber-400 via-copper-400 to-jade-400"
-        style={{ scaleX }}
-      />
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-obsidian-700/70 bg-obsidian-950/85 backdrop-blur-xl">
-        <div className="shell-container flex h-16 items-center justify-between gap-4">
-          <a href="#overview" className="group flex items-center gap-3 text-left">
-            <div className="relative flex h-10 w-10 items-center justify-center overflow-hidden rounded-xl border border-amber-500/40 bg-obsidian-850">
-              <img src="/shikha-avatar.jpg" alt={shikhaProfile.name} className="h-full w-full object-cover" />
-              <span className="absolute bottom-0.5 right-0.5 h-2 w-2 rounded-full bg-jade-400 ring-2 ring-obsidian-950" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2">
-                <span className="font-display text-sm font-bold tracking-tight text-sand-50">SHIKHA BHADORIA</span>
-                <span className="hidden rounded border border-amber-500/30 bg-amber-500/10 px-1.5 py-0.5 font-mono text-[10px] text-amber-300 sm:inline-block">
-                  BE · AI · OSS
-                </span>
-              </div>
-              <p className="font-mono text-[11px] text-sand-400">50+ Merged PRs · Apache & Python</p>
-            </div>
-          </a>
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-paper-200/80 bg-paper-50/85 backdrop-blur-md">
+      <div className="page-wrap flex h-16 items-center justify-between gap-4">
+        <a href="#overview" className="flex items-center gap-3 text-left">
+          <img
+            src="/shikha-avatar.jpg"
+            alt={shikhaProfile.name}
+            className="h-8 w-8 rounded-full border border-paper-200 object-cover"
+          />
+          <span className="text-sm font-medium tracking-tight text-ink-950">
+            {shikhaProfile.name}
+          </span>
+        </a>
 
-          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary Navigation">
-            {NAV_LINKS.map((item) => (
+        <nav className="hidden items-center gap-1 md:flex" aria-label="Primary Navigation">
+          {NAV_LINKS.map((item) => {
+            const active = activeSection === item.id
+            return (
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`rounded-lg px-3 py-1.5 font-mono text-xs transition-colors ${
-                  activeSection === item.id
-                    ? 'border border-amber-500/35 bg-amber-500/15 text-amber-300'
-                    : 'text-sand-400 hover:bg-obsidian-800/60 hover:text-sand-100'
+                className={`rounded-full px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                  active
+                    ? 'bg-ink-950 text-paper-50'
+                    : 'text-ink-500 hover:bg-paper-100 hover:text-ink-950'
                 }`}
               >
                 {item.label}
               </a>
-            ))}
-          </nav>
+            )
+          })}
+        </nav>
 
-          <div className="flex items-center gap-2">
-            <button type="button" onClick={onOpenCommand} className="btn-console hidden px-3 py-1.5 text-xs sm:inline-flex">
-              <Search className="h-3.5 w-3.5 text-amber-400" />
-              <span className="font-mono">Query</span>
-              <kbd className="rounded bg-obsidian-900 px-1.5 py-0.5 font-mono text-[10px] text-sand-400">⌘K</kbd>
-            </button>
-            <button type="button" onClick={onOpenDossier} className="btn-molten px-3.5 py-2 text-xs">
-              <FileText className="h-3.5 w-3.5" />
-              <span>CV Dossier</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen((v) => !v)}
-              className="btn-console p-2 lg:hidden"
-              aria-label="Toggle Menu"
-            >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
-            </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={onOpenCommand}
+            className="btn-subtle hidden px-3 py-1.5 text-xs sm:inline-flex"
+            title="Quick Jump (⌘K)"
+          >
+            <Search className="h-3.5 w-3.5 text-ink-400" />
+            <span className="font-mono text-[11px] text-ink-500">⌘K</span>
+          </button>
+
+          <button type="button" onClick={onOpenDossier} className="btn-ink px-3.5 py-1.5 text-xs">
+            <FileText className="h-3.5 w-3.5" />
+            <span>Résumé</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="btn-subtle p-2 md:hidden"
+            aria-label="Toggle Menu"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </div>
+      </div>
+
+      {mobileOpen && (
+        <div className="border-t border-paper-200 bg-paper-50 px-6 py-4 md:hidden">
+          <div className="flex flex-col gap-1">
+            {NAV_LINKS.map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                onClick={() => setMobileOpen(false)}
+                className="rounded-lg px-3 py-2 text-sm text-ink-700 hover:bg-paper-100"
+              >
+                {item.label}
+              </a>
+            ))}
           </div>
         </div>
-
-        {mobileOpen && (
-          <div className="border-t border-obsidian-700/80 bg-obsidian-900/98 px-5 py-4 lg:hidden">
-            <div className="grid grid-cols-2 gap-2">
-              {NAV_LINKS.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-obsidian-700 bg-obsidian-850 px-3 py-2 font-mono text-xs text-sand-200"
-                >
-                  {item.label}
-                </a>
-              ))}
-            </div>
-            <div className="mt-3 flex gap-2">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false)
-                  onOpenCommand()
-                }}
-                className="btn-console flex-1 justify-center text-xs"
-              >
-                <Terminal className="h-3.5 w-3.5 text-amber-400" />
-                Command
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false)
-                  onOpenDossier()
-                }}
-                className="btn-molten flex-1 justify-center text-xs"
-              >
-                <FileText className="h-3.5 w-3.5" />
-                CV Dossier
-              </button>
-            </div>
-          </div>
-        )}
-      </header>
-    </>
+      )}
+    </header>
   )
 }
