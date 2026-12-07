@@ -1,7 +1,9 @@
 services:
   portfolio:
     build: .
+    image: shikha-portfolio:latest
     container_name: shikha-portfolio
     restart: unless-stopped
     ports:
-      - "127.0.0.1:6020:6020"
+      - "127.0.0.1:6020:80"
+
