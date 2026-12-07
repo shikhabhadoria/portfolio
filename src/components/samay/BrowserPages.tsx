@@ -99,8 +99,8 @@ export function BrowserWorkLogPage({ onOpenResume }: { onOpenResume: () => void 
     <div className="bpage">
       <div className="bpage-head">
         <div>
-          <p className="bpage-kicker">02 / Production Experience</p>
-          <h3 className="bpage-title">Where I’ve Engineered & Shipped</h3>
+          <p className="bpage-kicker">02 / Work Experience</p>
+          <h3 className="bpage-title">Work Experience</h3>
         </div>
         <button type="button" onClick={onOpenResume} className="tech-btn-secondary" style={{ padding: '7px 14px', fontSize: 12 }}>
           <span>View Full CV (PDF) ↗</span>
@@ -230,72 +230,107 @@ export function BrowserOpenSourcePage() {
   )
 }
 
-export function BrowserEducationAndStackPage() {
+export function BrowserEducationPage() {
   const edu = shikhaProfile.education
   return (
     <div className="bpage" id="education">
       <div className="bpage-head">
         <div>
-          <p className="bpage-kicker">04 / Education & Technical Stack</p>
-          <h3 className="bpage-title">Academic Foundation & Production Stack</h3>
+          <p className="bpage-kicker">04 / Education</p>
+          <h3 className="bpage-title">Academic Foundation</h3>
         </div>
       </div>
 
-      {/* Horizontal Education Card */}
       <div
         className="bcard"
         style={{
           display: 'grid',
           gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))',
-          gap: 20,
+          gap: 24,
           alignItems: 'center',
+          padding: 24,
         }}
       >
         <div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 12 }}>
             <span className="bpill bpill-accent">CGPA: {edu.cgpa}</span>
             <span className="bpill">{edu.period}</span>
           </div>
-          <h4 style={{ fontSize: 18, fontWeight: 700 }}>{edu.institution}</h4>
-          <p style={{ fontSize: 14, color: 'var(--color-ink-dim)', marginTop: 4 }}>{edu.degree}</p>
+          <h4 style={{ fontSize: 20, fontWeight: 700 }}>{edu.institution}</h4>
+          <p style={{ fontSize: 15, color: 'var(--color-ink)', marginTop: 6 }}>{edu.degree}</p>
+          <p style={{ fontSize: 13, color: 'var(--color-ink-dim)', marginTop: 4 }}>{edu.location}</p>
         </div>
 
-        <div style={{ borderTop: '1px solid var(--color-line)', paddingTop: 14 }}>
-          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-ink-dim)', marginBottom: 8 }}>
+        <div style={{ borderTop: '1px solid var(--color-line)', paddingTop: 16 }}>
+          <div style={{ fontFamily: 'var(--font-mono)', fontSize: 11, color: 'var(--color-ink-dim)', marginBottom: 10 }}>
             CORE CS & AI COURSEWORK
           </div>
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {edu.coreFocus.map((c) => (
               <span key={c} className="bpill">{c}</span>
             ))}
           </div>
         </div>
       </div>
+    </div>
+  )
+}
 
-      {/* 4-Column Stack Grid */}
+export function BrowserStackPage() {
+  const [selectedSkill, setSelectedSkill] = useState(skillGroups[0].items[0])
+
+  return (
+    <div className="bpage" id="skills">
+      <div className="bpage-head">
+        <div>
+          <p className="bpage-kicker">05 / Technical Stack</p>
+          <h3 className="bpage-title">Production Stack & Tools</h3>
+        </div>
+      </div>
+
       <div
         style={{
           display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(210px, 1fr))',
-          gap: 12,
-          marginTop: 16,
+          gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))',
+          gap: 14,
         }}
       >
         {skillGroups.map((g) => (
-          <div key={g.id} className="bcard" style={{ padding: 16 }}>
+          <div key={g.id} className="bcard" style={{ padding: 18 }}>
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: 10.5, color: 'var(--color-accent-ink)', fontWeight: 600 }}>
               {g.code}
             </div>
-            <h4 style={{ fontSize: 14.5, fontWeight: 700, marginTop: 3 }}>{g.category}</h4>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 5, marginTop: 10 }}>
-              {g.items.map((it) => (
-                <span key={it.name} className="bpill" style={{ fontSize: 11, padding: '3px 8px' }}>
-                  {it.name}
-                </span>
-              ))}
+            <h4 style={{ fontSize: 15, fontWeight: 700, marginTop: 4 }}>{g.category}</h4>
+            <p style={{ fontSize: 12, color: 'var(--color-ink-dim)', marginTop: 4, lineHeight: 1.5 }}>
+              {g.description}
+            </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginTop: 12 }}>
+              {g.items.map((it) => {
+                const isSelected = selectedSkill.name === it.name
+                return (
+                  <button
+                    key={it.name}
+                    type="button"
+                    onClick={() => setSelectedSkill(it)}
+                    onMouseEnter={() => setSelectedSkill(it)}
+                    className={`bpill${isSelected ? ' bpill-accent' : ''}`}
+                    style={{ fontSize: 11.5, padding: '4px 10px', cursor: 'pointer' }}
+                  >
+                    {it.name}
+                  </button>
+                )
+              })}
             </div>
           </div>
         ))}
+      </div>
+
+      <div className="bcard" style={{ marginTop: 14, padding: '14px 18px', display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 10 }}>
+        <div>
+          <span style={{ fontWeight: 700, fontSize: 13.5 }}>{selectedSkill.name}</span>
+          <span style={{ margin: '0 8px', color: 'var(--color-ink-dim)' }}>·</span>
+          <span style={{ fontSize: 13, color: 'var(--color-ink-dim)' }}>{selectedSkill.context}</span>
+        </div>
       </div>
     </div>
   )

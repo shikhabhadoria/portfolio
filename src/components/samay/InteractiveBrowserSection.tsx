@@ -2,16 +2,18 @@ import { useState } from 'react'
 import { shikhaProfile } from '@/data/profileData'
 import {
   BrowserAboutPage,
-  BrowserEducationAndStackPage,
+  BrowserEducationPage,
   BrowserOpenSourcePage,
+  BrowserStackPage,
   BrowserWorkLogPage,
 } from './BrowserPages'
 
 const TABS = [
   { id: 'about', title: 'about me', path: 'about', icon: '🙂' },
-  { id: 'work', title: 'work log', path: 'work-log', icon: '🗂️' },
+  { id: 'work', title: 'work experience', path: 'work-experience', icon: '🗂️' },
   { id: 'oss', title: 'open source', path: 'open-source', icon: '⚡' },
-  { id: 'edu', title: 'education & stack', path: 'education', icon: '🎓' },
+  { id: 'edu', title: 'education', path: 'education', icon: '🎓' },
+  { id: 'stack', title: 'tech stack', path: 'stack', icon: '🧰' },
 ]
 
 export function InteractiveBrowserSection({ onOpenResume }: { onOpenResume: () => void }) {
@@ -100,7 +102,7 @@ export function InteractiveBrowserSection({ onOpenResume }: { onOpenResume: () =
 
             <div className="browser-viewport">
               <div className={`browser-page${activeIndex === 0 ? ' is-active' : ''}`}>
-                <BrowserAboutPage />
+                <BrowserAboutPage onOpenResume={onOpenResume} />
               </div>
               <div className={`browser-page${activeIndex === 1 ? ' is-active' : ''}`}>
                 <BrowserWorkLogPage onOpenResume={onOpenResume} />
@@ -109,7 +111,10 @@ export function InteractiveBrowserSection({ onOpenResume }: { onOpenResume: () =
                 <BrowserOpenSourcePage />
               </div>
               <div className={`browser-page${activeIndex === 3 ? ' is-active' : ''}`}>
-                <BrowserEducationAndStackPage />
+                <BrowserEducationPage />
+              </div>
+              <div className={`browser-page${activeIndex === 4 ? ' is-active' : ''}`}>
+                <BrowserStackPage />
               </div>
             </div>
           </div>

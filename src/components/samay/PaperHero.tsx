@@ -3,10 +3,10 @@ import { ArrowUpRight, Download, FileText, GitPullRequest, Layers, Terminal } fr
 import { shikhaProfile } from '@/data/profileData'
 
 const ORGS = [
-  { name: 'Alan Core Systems', badge: 'A', role: 'SWE Intern (Jul–Sep 2026)', current: true },
-  { name: 'Delasso Clothing', badge: 'D', role: 'SDE Intern (Jan–Mar 2026)', current: false },
-  { name: 'Apache Software Foundation', badge: 'ASF', role: 'NuttX & Beam Contributor', current: false },
-  { name: 'Python Software Foundation', badge: 'PSF', role: 'Holidays & SageMath', current: false },
+  { name: 'Alan Core Systems', badge: 'A' },
+  { name: 'Delasso Clothing', badge: 'D' },
+  { name: 'Apache Software Foundation', badge: 'ASF' },
+  { name: 'Python Software Foundation', badge: 'PSF' },
 ]
 
 const LAYERS = [
@@ -192,13 +192,12 @@ export function PaperHero({ onOpenResume }: { onOpenResume: () => void }) {
       </div>
 
       <div className="hero-context">
-        <p className="section-label">Experiences & Open-Source Foundations</p>
+        <p className="section-label">Experience & Open Source</p>
         <ul className="hero-orgs" aria-label="Places I’ve built">
           {ORGS.map((o) => (
-            <li key={o.name} className={`hero-org${o.current ? ' hero-org--current' : ''}`}>
+            <li key={o.name} className="hero-org">
               <span className="hero-org-mark hero-org-mark--mono" aria-hidden="true">{o.badge}</span>
               <span className="hero-org-name">{o.name}</span>
-              <span style={{ fontSize: 12, color: 'var(--color-ink-dim)' }}>· {o.role}</span>
             </li>
           ))}
         </ul>
